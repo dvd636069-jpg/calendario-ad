@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Calendario de Adviento • Monster Energy Edición Navidad</title>
+  <style>
+    :root {
+      --bg-carbon: #060807;
+      --surface-carbon: #0e1410;
+      --surface-elevated: #141d17;
+      --monster-green: #95d600;
+      --neon-acid: #39ff14;
+      --xmas-red: #e6192e;
+      --ice-silver: #cbd5e1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-carbon);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(149, 214, 0, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(230, 25, 46, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, #0d140f 0%, #050706 78%);
+    }
+
+    body::selection,
+    *::selection {
+      background-color: var(--monster-green);
+      color: #060807;
+    }
+
+    .font-monster {
+      font-family: "Trebuchet MS", "Arial Black", Impact, system-ui, sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Texturas estilo aluminio negro carbono + detalles navideños */
+    .card-texture-carbon {
+      background:
+        radial-gradient(rgba(149, 214, 0, 0.09) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        linear-gradient(155deg, #141c17 0%, #090c0a 100%);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px, 0 0;
+    }
+
+    .card-texture-candystripe {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(230, 25, 46, 0.08) 0px,
+          rgba(230, 25, 46, 0.08) 8px,
+          rgba(149, 214, 0, 0.06) 8px,
+          rgba(149, 214, 0, 0.06) 16px
+        ),
+        linear-gradient(160deg, #131915 0%, #080b09 100%);
+    }
+
+    .card-texture-frost {
+      background:
+        linear-gradient(180deg, rgba(203, 213, 225, 0.12) 0%, transparent 28%),
+        linear-gradient(150deg, #101914 0%, #070a08 100%);
+    }
+
+    /* Marco interior metálico con escarcha sutil */
+    .can-rim-border {
+      position: relative;
+    }
+    .can-rim-border::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(203, 213, 225, 0.16);
+      pointer-events: none;
+    }
+
+    /* Cabecera y layout principal mobile-first */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 28px 14px 56px;
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        padding: 40px 24px 64px;
+      }
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-header {
+        margin-bottom: 40px;
+      }
+    }
+
+    .hero-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 18px rgba(149, 214, 0, 0.5));
+    }
+
+    @media (min-width: 640px) {
+      .hero-emblem {
+        width: 82px;
+        height: 82px;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--monster-green);
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-kicker {
+        font-size: 12px;
+      }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.12;
+      text-shadow: 0 0 14px rgba(149, 214, 0, 0.72), 0 0 28px rgba(57, 255, 20, 0.32);
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 42px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 48px;
+      }
+    }
+
+    .hero-title span {
+      color: var(--monster-green);
+    }
+
+    .hero-subtitle {
+      margin: 8px auto 0;
+      max-width: 440px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    @media (min-width: 640px) {
+      .hero-subtitle {
+        font-size: 14px;
+      }
+    }
+
+    /* Cuadrícula 3 columnas en móvil, 4 en tablet, 6 en escritorio */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .calendar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .calendar-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    /* Perspectiva 3D para las 24 puertas */
+    .door-perspective {
+      perspective: 1000px;
+      aspect-ratio: 3 / 4;
+      user-select: none;
+    }
+
+    .door-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* Interior revelado de la tarjeta */
+    .door-inside {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(165deg, #141e17 0%, #070a08 100%);
+      border: 1.5px solid rgba(149, 214, 0, 0.55);
+      box-shadow: inset 0 0 22px rgba(149, 214, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      z-index: 1;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .door-inside:active {
+      transform: scale(0.96);
+    }
+
+    .door-inside-svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 4px;
+      transition: transform 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .door-inside-svg {
+        width: 56px;
+        height: 56px;
+      }
+    }
+
+    .door-inside:hover .door-inside-svg {
+      transform: scale(1.08);
+    }
+
+    .door-inside-day {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--monster-green);
+    }
+
+    .door-inside-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      padding: 0 4px;
+    }
+
+    /* Puerta frontal 3D */
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      transform-origin: left center;
+      transition: transform 0.72s cubic-bezier(0.32, 1.35, 0.6, 1), box-shadow 0.3s ease, opacity 0.3s ease;
+      backface-visibility: hidden;
+      z-index: 2;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (min-width: 640px) {
+      .door-leaf {
+        padding: 14px;
+      }
+    }
+
+    @media (hover: hover) {
+      .door-perspective:hover .door-leaf:not(.is-open):not(.is-locked) {
+        transform: rotateY(-12deg) translateY(-2px);
+        box-shadow: 0 12px 26px -5px rgba(149, 214, 0, 0.42), 0 0 14px rgba(230, 25, 46, 0.25);
+      }
+    }
+
+    .door-leaf:active:not(.is-open):not(.is-locked) {
+      transform: scale(0.97);
+    }
+
+    .door-leaf.is-open {
+      transform: rotateY(-135deg);
+      pointer-events: none;
+    }
+
+    .door-leaf.is-locked {
+      opacity: 0.72;
+      filter: saturate(0.62);
+    }
+
+    .door-top-row,
+    .door-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .door-num-wrap {
+      margin: auto 0;
+      text-align: center;
+    }
+
+    .door-num {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    @media (min-width: 640px) {
+      .door-num {
+        font-size: 32px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .door-num {
+        font-size: 38px;
+      }
+    }
+
+    .door-num-special {
+      color: var(--monster-green);
+      text-shadow: 0 0 14px rgba(149, 214, 0, 0.72), 0 0 28px rgba(57, 255, 20, 0.32);
+    }
+
+    .door-num-normal {
+      color: #ffffff;
+    }
+
+    .door-num-locked {
+      color: #94a3b8;
+    }
+
+    /* Aviso de bloqueo por fecha */
+    .lock-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -14px);
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      max-width: 92vw;
+      width: max-content;
+      border-radius: 16px;
+      background: rgba(17, 24, 19, 0.96);
+      border: 1px solid rgba(230, 25, 46, 0.8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .lock-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Modal emergente */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #141e17 0%, #0b100d 52%, #060807 100%);
+      border: 1px solid rgba(149, 214, 0, 0.65);
+      box-shadow: 0 0 45px rgba(149, 214, 0, 0.28);
+      padding: 22px 18px 20px;
+      text-align: center;
+      animation: modalSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (min-width: 640px) {
+      .modal-card {
+        padding: 26px 24px 24px;
+      }
+    }
+
+    .modal-card::-webkit-scrollbar {
+      width: 5px;
+    }
+    .modal-card::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-card::-webkit-scrollbar-thumb {
+      background: rgba(149, 214, 0, 0.35);
+      border-radius: 9999px;
+    }
+
+    .modal-top-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--xmas-red), var(--monster-green), var(--xmas-red));
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .modal-close-x:hover {
+      background: rgba(149, 214, 0, 0.22);
+      color: #ffffff;
+    }
+
+    .modal-close-x:active {
+      transform: scale(0.9);
+    }
+
+    .modal-day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      background: rgba(149, 214, 0, 0.14);
+      border: 1px solid rgba(149, 214, 0, 0.45);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 10px;
+    }
+
+    .modal-day-pill strong {
+      color: var(--monster-green);
+    }
+
+    .modal-illustration {
+      width: 96px;
+      height: 96px;
+      margin: 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: canHover 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(149, 214, 0, 0.35));
+    }
+
+    @media (min-width: 640px) {
+      .modal-illustration {
+        width: 110px;
+        height: 110px;
+      }
+    }
+
+    .modal-category {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ff4d5e;
+      margin-top: 6px;
+    }
+
+    .modal-title {
+      margin: 4px 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.2;
+      text-shadow: 0 0 14px rgba(149, 214, 0, 0.65);
+    }
+
+    @media (min-width: 640px) {
+      .modal-title {
+        font-size: 24px;
+      }
+    }
+
+    .modal-message {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(241, 245, 249, 0.95);
+    }
+
+    @media (min-width: 640px) {
+      .modal-message {
+        font-size: 14px;
+      }
+    }
+
+    /* Bloques especiales Día 1, Día 2 y Día 24 */
+    .special-box {
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(149, 214, 0, 0.14), #111813 50%, rgba(230, 25, 46, 0.14));
+      border: 1px solid rgba(149, 214, 0, 0.52);
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .special-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .yt-embed-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #000000;
+      margin-bottom: 10px;
+    }
+
+    .yt-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(230, 25, 46, 0.92);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .yt-link-btn:hover {
+      background: #e6192e;
+    }
+
+    .yt-link-btn:active {
+      transform: scale(0.97);
+    }
+
+    .photo-frame-box {
+      position: relative;
+      width: 100%;
+      max-height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(149, 214, 0, 0.65);
+      box-shadow: 0 0 24px rgba(149, 214, 0, 0.22);
+      background: #060807;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame-box img {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .love-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+
+    .love-list li {
+      margin-bottom: 6px;
+    }
+
+    .love-list li::marker {
+      color: var(--monster-green);
+      font-weight: 800;
+    }
+
+    .gift-slot {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .whisper-box {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(203, 213, 225, 0.2);
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .whisper-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 800;
+      color: var(--monster-green);
+    }
+
+    .whisper-text {
+      margin: 2px 0 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(90deg, #7cb500, var(--monster-green), var(--neon-acid));
+      color: #060807;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(149, 214, 0, 0.25);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .modal-close-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .modal-close-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Estilos utilitarios para regalos interactivos */
+    .gift-card {
+      border-radius: 16px;
+      background: var(--surface-carbon);
+      border: 1px solid rgba(149, 214, 0, 0.55);
+      padding: 14px;
+    }
+
+    .coupon-box {
+      border-radius: 16px;
+      border: 2px dashed rgba(149, 214, 0, 0.65);
+      background: linear-gradient(135deg, #131c16 0%, #0c110e 50%, #1a0b0e 100%);
+      padding: 14px;
+    }
+
+    .coupon-box.is-gold {
+      border-color: rgba(250, 204, 21, 0.8);
+      background: linear-gradient(135deg, #231d0b 0%, #12140c 55%, #1d0e11 100%);
+    }
+
+    .btn-green {
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--monster-green), var(--neon-acid));
+      color: #060807;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-green:active {
+      transform: scale(0.95);
+    }
+
+    .btn-red {
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--xmas-red), #b91c1c);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-red:active {
+      transform: scale(0.95);
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--xmas-red);
+      color: #ff4d5e;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      animation: stampPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes modalSlideUp {
+      0% { opacity: 0; transform: translateY(24px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes canHover {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.94) rotate(-10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo ambiental a 60fps: nieve invernal + burbujas verde neón -->
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+
+  <!-- Aviso romántico no intrusivo cuando se intenta abrir una puerta aún bloqueada por fecha -->
+  <div id="lockToast" class="lock-toast" role="status" aria-live="polite">
+    <span style="font-size:16px;flex-shrink:0;">🔒</span>
+    <span id="lockToastText" style="font-size:12px;font-weight:700;color:#ffffff;line-height:1.35;"></span>
+  </div>
+
+  <!-- Contenedor principal mobile-first -->
+  <main class="main-container">
+    <header class="hero-header">
+      <div class="hero-emblem">
+        <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
+          <circle cx="60" cy="64" r="46" fill="#0d120f" stroke="#cbd5e1" stroke-width="2" />
+          <circle cx="60" cy="64" r="41" fill="none" stroke="#95d600" stroke-width="1.5" stroke-dasharray="6 4" />
+          <path d="M38,44 L44,49 L41,89 L46,94 L49,50 L43,42 Z" fill="#95d600" />
+          <path d="M55,41 L61,46 L58,95 L63,99 L66,47 L60,39 Z" fill="#39ff14" />
+          <path d="M72,44 L78,49 L75,89 L80,94 L83,50 L77,42 Z" fill="#95d600" />
+          <path d="M31,42 Q56,10 92,19 Q80,32 82,42 Z" fill="#e6192e" stroke="#f8fafc" stroke-width="1.6" />
+          <rect x="29" y="37" width="56" height="9" rx="4.5" fill="#f8fafc" stroke="#95d600" stroke-width="1.5" />
+          <circle cx="94" cy="19" r="6" fill="#f8fafc" stroke="#95d600" stroke-width="1.5" />
+          <circle cx="33" cy="68" r="2.2" fill="#f8fafc" />
+          <circle cx="88" cy="62" r="2.5" fill="#39ff14" />
+        </svg>
+      </div>
+
+      <p class="hero-kicker">Unleash The Holiday Beast • 1 al 24 Dic</p>
+      <h1 class="hero-title font-monster">Adviento <span>Monster</span></h1>
+      <p class="hero-subtitle">Cada día tiene un pedacito de mi amor y una sorpresa hecha para ti.</p>
+    </header>
+
+    <section aria-label="Calendario de Adviento del 1 al 24">
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal / Tarjeta Emergente -->
+  <div id="surpriseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalCard" class="modal-card">
+      <div class="modal-top-stripe"></div>
+
+      <button id="closeModalX" type="button" class="modal-close-x" aria-label="Cerrar tarjeta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="modal-day-pill">
+        <span>Día</span>
+        <strong id="modalDayBadge">1</strong>
+        <span>• Con Todo Mi Amor</span>
+      </div>
+
+      <div id="modalIllustration" class="modal-illustration"></div>
+      <div id="modalCategory" class="modal-category">Carga Festiva</div>
+      <h2 id="modalTitle" class="modal-title font-monster">Título del Día</h2>
+      <p id="modalMessage" class="modal-message">Mensaje festivo.</p>
+
+      <!-- Día 1: Carta Musical -->
+      <div id="dayOneSongBox" class="special-box" style="display:none;">
+        <div class="special-box-header">
+          <span style="color:#95d600;">🎵 Carta Musical del Día 1</span>
+          <span style="color:#fda4af;">YouTube</span>
+        </div>
+        <p id="dayOneDedicationText" style="margin:0 0 10px;font-size:13px;font-weight:700;color:#ffffff;line-height:1.4;">
+          una canción para mi amorcito mi amoe para empezar el mes
+        </p>
+        <div id="dayOneYoutubeContainer" class="yt-embed-wrap"></div>
+        <a
+          id="dayOneYoutubeLink"
+          href="https://www.youtube.com/watch?v=Na_LRWNbyJ8&pp=ygUHbW9uc3Rlcg%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="yt-link-btn"
+        >
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">▶ Ver en YouTube: youtube.com/watch?v=Na_LRWNbyJ8</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Día 2: Carta Fotográfica -->
+      <div id="dayTwoPhotoBox" class="special-box" style="display:none;">
+        <div class="special-box-header">
+          <span style="color:#95d600;">📸 Carta del Día 2 • Recuerdo</span>
+          <span style="color:#fda4af;">Monster Ultra</span>
+        </div>
+        <div id="dayTwoPhotoFrame" class="photo-frame-box">
+          <img
+            id="dayTwoPhotoImg"
+            src="mosnterbkanca.JPG"
+            alt="Lata de Monster Energy Ultra blanca compartida juntos"
+          />
+          <div id="dayTwoPhotoFallback" style="display:none;width:100%;padding:20px 14px;text-align:center;">
+            <div style="font-size:22px;margin-bottom:4px;">🤍⚡</div>
+            <div style="font-size:12px;font-weight:800;color:#95d600;">Monster Ultra Blanca • Nuestro Recuerdo</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Guarda <code>mosnterbkanca.JPG</code> en la misma carpeta para ver la foto.</div>
+          </div>
+        </div>
+        <p id="dayTwoDedicationText" style="margin:0;font-size:13px;font-weight:700;color:#ffffff;line-height:1.45;">
+          la Monster blanca para nosotros tiene muchísimo significado ya que una ves la compartimos juntos, fue nuestra primera Monster juntos my love
+        </p>
+      </div>
+
+      <!-- Día 24: 10 cosas que amo de ti -->
+      <div id="dayTwentyFourLoveBox" class="special-box" style="display:none;">
+        <div class="special-box-header">
+          <span style="color:#95d600;">💚 10 Cosas Que Amo de Ti</span>
+          <span style="color:#fda4af;">Día 24 • Infinito</span>
+        </div>
+        <ol id="tenThingsList" class="love-list"></ol>
+      </div>
+
+      <!-- Regalo interactivo funcional del día -->
+      <div id="giftInteractiveContainer" class="gift-slot"></div>
+
+      <!-- Susurro navideño -->
+      <div class="whisper-box">
+        <span style="font-size:16px;line-height:1.2;flex-shrink:0;">💚</span>
+        <div>
+          <div class="whisper-label">Susurro Navideño</div>
+          <p id="modalChallenge" class="whisper-text">Reto del día.</p>
+        </div>
+      </div>
+
+      <button id="closeModalBtn" type="button" class="modal-close-btn">Cerrar Lata ❄️</button>
+    </div>
+  </div>
+
+  <!-- Canvas de efectos festivos globales -->
+  <canvas id="fxOverlayCanvas" class="fx-canvas"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. COMPROBACIÓN ESTRICTA DE FECHA REAL CON new Date()
+    // =========================================================================
+    /**
+     * Evalúa la fecha actual del dispositivo:
+     * - Diciembre (getMonth() === 11): desbloquea únicamente day <= getDate()
+     *   (ej.: día 1 -> 1; día 2 -> 1 y 2; día 3 -> 1, 2 y 3; bloquea 4 hasta el día 4).
+     * - Mes anterior a diciembre (getMonth() < 11): maxUnlockedDay = 0.
+     * - Mes posterior a diciembre (getMonth() > 11): maxUnlockedDay = 24.
+     */
+    function getMaxUnlockedDay(now = new Date()) {
+      const month = now.getMonth();
+      const dayOfMonth = now.getDate();
+      if (month === 11) {
+        return Math.max(0, Math.min(24, dayOfMonth));
+      }
+      if (month < 11) {
+        return 0;
+      }
+      return 24;
+    }
+
+    function isDayUnlocked(dayNum, now = new Date()) {
+      return dayNum >= 1 && dayNum <= getMaxUnlockedDay(now);
+    }
+
+    function formatShortDate(now = new Date()) {
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    let toastTimeoutId = null;
+    function showLockToast(dayNum) {
+      const toast = document.getElementById("lockToast");
+      const toastText = document.getElementById("lockToastText");
+      if (!toast || !toastText) return;
+
+      const now = new Date();
+      const fechaStr = formatShortDate(now);
+      if (now.getMonth() < 11) {
+        toastText.textContent = `Hoy es ${fechaStr}. El día ${dayNum} se desbloquea el ${dayNum} de diciembre, mi amorcito 💚❄️`;
+      } else {
+        toastText.textContent = `Hoy es ${fechaStr}. Aún no llega el día ${dayNum} de diciembre, amor; se abre el día ${dayNum} ✨`;
+      }
+
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 2. 24 ILUSTRACIONES SVG ÚNICAS (MONSTER ENERGY X NAVIDAD)
+    // =========================================================================
+    const UNIQUE_DAY_SVGS = {
+      1: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="40" y="34" width="40" height="68" rx="7" fill="#0d120f" stroke="#cbd5e1" stroke-width="2.2"/><path d="M40,42 L80,42 M40,94 L80,94" stroke="#cbd5e1" stroke-width="2"/><path d="M50,52 L53,55 L51,82 L54,85 L56,55 L52,50 Z" fill="#95d600"/><path d="M58,50 L61,53 L59,85 L62,88 L64,53 L60,48 Z" fill="#39ff14"/><path d="M66,52 L69,55 L67,82 L70,85 L72,55 L68,50 Z" fill="#95d600"/><path d="M38,34 Q58,12 85,18 Q76,28 78,34 Z" fill="#e6192e" stroke="#ffffff" stroke-width="1.4"/><rect x="37" y="30" width="44" height="7" rx="3.5" fill="#f8fafc"/><circle cx="87" cy="18" r="5" fill="#f8fafc"/></svg>`,
+      2: `<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="60" r="42" fill="rgba(149,214,0,0.1)"/><path d="M34,28 L42,35 L38,90 L45,96 L49,36 L41,25 Z" fill="#95d600" stroke="#f8fafc" stroke-width="1"/><path d="M55,23 L63,30 L59,96 L66,102 L70,31 L62,20 Z" fill="#39ff14" stroke="#f8fafc" stroke-width="1"/><path d="M76,28 L84,35 L80,90 L87,96 L91,36 L83,25 Z" fill="#95d600" stroke="#f8fafc" stroke-width="1"/><polygon points="36,36 42,46 47,36" fill="#e0f2fe"/><polygon points="57,31 63,43 68,31" fill="#e0f2fe"/></svg>`,
+      3: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M48,96 L48,42 C48,24 76,24 76,42 C76,49 71,53 66,53" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round"/><path d="M48,96 L48,42 C48,24 76,24 76,42 C76,49 71,53 66,53" fill="none" stroke="#95d600" stroke-width="14" stroke-dasharray="10 18" stroke-linecap="round"/><path d="M48,96 L48,42 C48,24 76,24 76,42 C76,49 71,53 66,53" fill="none" stroke="#e6192e" stroke-width="6" stroke-dasharray="6 22" stroke-linecap="round"/></svg>`,
+      4: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="40" y="26" width="40" height="72" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.2"/><rect x="40" y="26" width="40" height="8" rx="3" fill="#cbd5e1"/><g stroke="#64748b" stroke-width="2.2" stroke-linecap="round"><line x1="60" y1="46" x2="60" y2="78"/><line x1="44" y1="62" x2="76" y2="62"/><line x1="49" y1="51" x2="71" y2="73"/><line x1="71" y1="51" x2="49" y2="73"/></g><circle cx="60" cy="62" r="4" fill="#95d600"/></svg>`,
+      5: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M24,78 L88,78 C96,78 100,70 94,66" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/><path d="M32,68 L84,68 L90,48 L66,48 L58,58 L32,58 Z" fill="#e6192e" stroke="#f8fafc" stroke-width="1.8"/><rect x="20" y="57" width="16" height="9" rx="3" fill="#0d120f" stroke="#95d600" stroke-width="1.8"/><polygon points="18,58 6,61 18,65" fill="#39ff14"/></svg>`,
+      6: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="53" y="18" width="14" height="10" rx="2" fill="#cbd5e1"/><circle cx="60" cy="64" r="34" fill="#0d120f" stroke="#e6192e" stroke-width="2.8"/><path d="M47,46 L51,50 L49,80 L52,83 L54,50 L50,44 Z" fill="#95d600"/><path d="M58,44 L62,48 L60,84 L63,87 L65,48 L61,42 Z" fill="#39ff14"/><path d="M69,46 L73,50 L71,80 L74,83 L76,50 L72,44 Z" fill="#95d600"/></svg>`,
+      7: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M36,64 C36,44 84,44 84,64 C84,75 77,82 72,86 L72,96 L48,96 L48,86 C43,82 36,75 36,64 Z" fill="#06b6d4" stroke="#f97316" stroke-width="2.5"/><circle cx="49" cy="64" r="7.5" fill="#0d120f"/><circle cx="71" cy="64" r="7.5" fill="#0d120f"/><circle cx="49" cy="64" r="3" fill="#95d600"/><circle cx="71" cy="64" r="3" fill="#95d600"/><path d="M34,48 Q56,16 90,24 Q78,38 80,48 Z" fill="#e6192e" stroke="#ffffff" stroke-width="1.5"/><rect x="33" y="44" width="52" height="8" rx="4" fill="#f8fafc"/></svg>`,
+      8: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="50" y="18" width="20" height="8" rx="3" fill="#cbd5e1"/><rect x="38" y="26" width="44" height="72" rx="8" fill="#0d120f" stroke="#cbd5e1" stroke-width="2.5"/><rect x="44" y="34" width="32" height="56" rx="4" fill="#95d600"/><polygon points="62,42 50,64 60,64 56,82 70,58 60,58" fill="#060807"/></svg>`,
+      9: `<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="36" r="17" fill="#92400e" stroke="#f8fafc" stroke-width="2"/><path d="M42,54 L78,54 L95,66 L88,76 L75,68 L80,102 L66,102 L60,83 L54,102 L40,102 L45,68 L32,76 L25,66 Z" fill="#92400e" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/><rect x="46" y="31" width="12" height="6" rx="1.5" fill="#060807" stroke="#95d600" stroke-width="1.5"/><rect x="62" y="31" width="12" height="6" rx="1.5" fill="#060807" stroke="#95d600" stroke-width="1.5"/><circle cx="60" cy="64" r="3.5" fill="#95d600"/><circle cx="60" cy="75" r="3.5" fill="#e6192e"/></svg>`,
+      10: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M46,44 L36,22 M40,32 L30,30 M74,44 L84,22 M80,32 L90,30" stroke="#39ff14" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="68" rx="22" ry="26" fill="#78350f" stroke="#cbd5e1" stroke-width="2"/><circle cx="52" cy="60" r="3.5" fill="#f8fafc"/><circle cx="68" cy="60" r="3.5" fill="#f8fafc"/><circle cx="60" cy="74" r="6" fill="#e6192e"/></svg>`,
+      11: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="40" y="26" width="40" height="72" rx="7" fill="#f43f5e" stroke="#f8fafc" stroke-width="2.2"/><path d="M40,68 Q50,60 60,68 T80,68 L80,91 Q80,98 73,98 L47,98 Q40,98 40,91 Z" fill="#0d120f"/><circle cx="60" cy="48" r="9" fill="none" stroke="#95d600" stroke-width="2.5"/></svg>`,
+      12: `<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="60" r="32" fill="none" stroke="#15803d" stroke-width="14"/><circle cx="60" cy="60" r="32" fill="none" stroke="#95d600" stroke-width="2" stroke-dasharray="5 5"/><rect x="54" y="22" width="12" height="16" rx="4" fill="none" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="42" cy="42" r="5" fill="#e6192e"/><circle cx="78" cy="42" r="5" fill="#e6192e"/><circle cx="60" cy="92" r="5" fill="#e6192e"/></svg>`,
+      13: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="44" y="16" width="32" height="88" rx="16" fill="#0d120f" stroke="#95d600" stroke-width="2.5" transform="rotate(18 60 60)"/><line x1="52" y1="36" x2="64" y2="84" stroke="#39ff14" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="34" x2="72" y2="82" stroke="#e6192e" stroke-width="3" stroke-linecap="round"/></svg>`,
+      14: `<svg viewBox="0 0 120 120" width="100%" height="100%"><ellipse cx="60" cy="66" rx="26" ry="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="60" cy="70" rx="17" ry="23" fill="#f8fafc"/><polygon points="60,54 54,60 66,60" fill="#f97316"/><rect x="44" y="42" width="32" height="7" rx="3" fill="#060807" stroke="#95d600" stroke-width="1.8"/><rect x="74" y="62" width="14" height="22" rx="3" fill="#0d120f" stroke="#95d600" stroke-width="1.8"/></svg>`,
+      15: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M16,42 Q60,72 104,42" fill="none" stroke="#cbd5e1" stroke-width="2.5"/><path d="M16,76 Q60,104 104,76" fill="none" stroke="#cbd5e1" stroke-width="2.5"/><ellipse cx="34" cy="57" rx="5" ry="9" fill="#95d600"/><ellipse cx="60" cy="65" rx="5" ry="9" fill="#e6192e"/><ellipse cx="86" cy="57" rx="5" ry="9" fill="#39ff14"/><ellipse cx="44" cy="91" rx="5" ry="9" fill="#e6192e"/><ellipse cx="76" cy="91" rx="5" ry="9" fill="#95d600"/></svg>`,
+      16: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M36,46 L84,46 L78,92 C77,98 71,100 60,100 C49,100 43,98 42,92 Z" fill="#1c1917" stroke="#d97706" stroke-width="2.2"/><path d="M84,54 C98,54 98,80 81,80" fill="none" stroke="#95d600" stroke-width="4.5" stroke-linecap="round"/><path d="M52,36 Q46,24 54,16 M68,36 Q62,24 70,16" fill="none" stroke="#95d600" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      17: `<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="78" r="24" fill="#f8fafc" stroke="#95d600" stroke-width="2.5"/><circle cx="60" cy="44" r="16" fill="#f8fafc" stroke="#95d600" stroke-width="2.5"/><rect x="44" y="56" width="32" height="7" rx="3" fill="#e6192e"/><polygon points="60,44 74,47 60,50" fill="#f97316"/><circle cx="55" cy="40" r="2.2" fill="#060807"/><circle cx="65" cy="40" r="2.2" fill="#060807"/></svg>`,
+      18: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="30" y="44" width="60" height="52" rx="6" fill="#0d120f" stroke="#95d600" stroke-width="2.4"/><rect x="26" y="36" width="68" height="12" rx="4" fill="#131c16" stroke="#95d600" stroke-width="2"/><rect x="55" y="36" width="10" height="60" fill="#e6192e"/><path d="M60,36 L44,22 L46,36 Z M60,36 L76,22 L74,36 Z" fill="#e6192e"/></svg>`,
+      19: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M20,90 Q46,66 64,56" fill="none" stroke="#95d600" stroke-width="3.5" stroke-linecap="round"/><path d="M32,98 Q54,76 70,66" fill="none" stroke="#e6192e" stroke-width="2.5" stroke-linecap="round"/><polygon points="74,22 80,40 98,41 84,52 89,70 74,59 59,70 64,52 50,41 68,40" fill="#39ff14" stroke="#f8fafc" stroke-width="1.8"/></svg>`,
+      20: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="42" y="20" width="36" height="22" rx="4" fill="#0d120f" stroke="#95d600" stroke-width="2"/><rect x="44" y="42" width="32" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><rect x="40" y="74" width="40" height="26" rx="5" fill="#e6192e" stroke="#f8fafc" stroke-width="1.8"/><circle cx="53" cy="54" r="3" fill="#060807"/><circle cx="67" cy="54" r="3" fill="#060807"/><rect x="52" y="64" width="16" height="6" rx="1" fill="#95d600"/></svg>`,
+      21: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="52" y="14" width="18" height="22" rx="3" fill="#0d120f" stroke="#95d600" stroke-width="2"/><path d="M44,32 L76,32 L76,74 C76,90 56,100 40,96 C30,93 30,80 42,76 L44,74 Z" fill="#e6192e" stroke="#f8fafc" stroke-width="2.2"/><rect x="41" y="28" width="38" height="12" rx="5" fill="#f8fafc"/><line x1="44" y1="54" x2="76" y2="54" stroke="#95d600" stroke-width="4"/></svg>`,
+      22: `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect x="54" y="16" width="12" height="8" rx="2" fill="#cbd5e1"/><circle cx="60" cy="64" r="34" fill="#0d120f" stroke="#95d600" stroke-width="3"/><line x1="60" y1="64" x2="60" y2="40" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="64" x2="78" y2="64" stroke="#e6192e" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="64" r="4" fill="#95d600"/></svg>`,
+      23: `<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M44,34 C30,38 26,64 20,74 L56,74 C52,64 52,38 44,34 Z" fill="#cbd5e1" stroke="#0d120f" stroke-width="2"/><path d="M76,34 C90,38 94,64 100,74 L64,74 C68,64 68,38 76,34 Z" fill="#cbd5e1" stroke="#0d120f" stroke-width="2"/><polygon points="62,22 52,42 60,42 56,58 70,36 62,36" fill="#95d600"/></svg>`,
+      24: `<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="60" r="46" fill="rgba(149,214,0,0.16)"/><path d="M38,28 L82,28 L76,62 C74,74 46,74 44,62 Z" fill="#0d120f" stroke="#95d600" stroke-width="2.8"/><line x1="60" y1="72" x2="60" y2="92" stroke="#cbd5e1" stroke-width="4"/><rect x="42" y="92" width="36" height="9" rx="3" fill="#e6192e" stroke="#f8fafc" stroke-width="1.5"/><path d="M51,38 L54,41 L52,58 L55,61 L57,41 L53,36 Z" fill="#95d600"/><path d="M58,36 L61,39 L59,61 L62,64 L64,39 L60,34 Z" fill="#39ff14"/><path d="M65,38 L68,41 L66,58 L69,61 L71,41 L67,36 Z" fill="#95d600"/></svg>`
+    };
+
+    // =========================================================================
+    // 3. DATOS DE LOS 24 DÍAS (LLENOS DE AMOR) + 10 COSAS QUE AMO DE TI
+    // =========================================================================
+    const DAY_ONE_SONG_URL = "https://www.youtube.com/watch?v=Na_LRWNbyJ8&pp=ygUHbW9uc3Rlcg%3D%3D";
+    const DAY_ONE_SONG_EMBED = "https://www.youtube-nocookie.com/embed/Na_LRWNbyJ8";
+    const DAY_ONE_SONG_TEXT = "una canción para mi amorcito mi amoe para empezar el mes";
+
+    const DAY_TWO_PHOTO_CANDIDATES = [
+      "mosnterbkanca.JPG",
+      "mosnterbkanca.jpg",
+      "mosnterbkanca.JPEG",
+      "mosnterbkanca.jpeg",
+      "mosnterbkanca.PNG",
+      "mosnterbkanca.png",
+      "mosnterbkanca"
+    ];
+    const DAY_TWO_PHOTO_TEXT = "la Monster blanca para nosotros tiene muchísimo significado ya que una ves la compartimos juntos, fue nuestra primera Monster juntos my love";
+
+    const TEN_THINGS_I_LOVE_ABOUT_HER = [
+      "La forma en que iluminas cualquier instante con solo aparecer y hacerme sentir tan cerca de ti.",
+      "Tu sonrisa dulce y sincera, que me derrite el corazón y me llena de paz cada vez que te veo.",
+      "Lo tierna, noble y cariñosa que eres, siempre cuidando de mí con tanto amor.",
+      "Cómo conviertes lo más sencillo en un recuerdo mágico solo por compartirlo contigo.",
+      "Tu risa contagiosa, que es literalmente mi melodía favorita en todo el mundo.",
+      "La paciencia, comprensión y cariño con los que me acompañas en cada etapa.",
+      "Tu chispa única, tu estilo y esa energía tan especial que me enamora día tras día.",
+      "Cada detalle tuyo, por pequeño que parezca, que me hace sentir el hombre más afortunado.",
+      "Cómo me inspiras a dar lo mejor de mí y a soñar un futuro precioso a tu lado.",
+      "Simplemente por ser tú, mi amorcito, mi refugio y el amor de mi vida."
+    ];
+
+    const ADVENT_DAYS = [
+      { day: 1, category: "Carta Musical • Mi Amor", title: "Para Empezar el Mes", message: DAY_ONE_SONG_TEXT, challenge: "Empiezo este mes pensando en ti, amorcito, deseando llenarte de abrazos y besos." },
+      { day: 2, category: "Recuerdo Nuestro • My Love", title: "Nuestra Primera Monster Blanca", message: DAY_TWO_PHOTO_TEXT, challenge: "Ese momento quedó grabado para siempre en mi corazón; contigo todo brilla más bonito." },
+      { day: 3, category: "Dulce Ternura", title: "Bastón con Sabor a Ti", message: "Cada día de este mes quiero endulzarte la vida como tú me endulzas el alma con tu cariño.", challenge: "Te mando un abrazo bien apretado que te acompañe durante todo el día, mi vida." },
+      { day: 4, category: "Paz & Cariño", title: "Ultra White de Nuestro Invierno", message: "Tu amor es como una brisa pura y serena que calma cualquier cansancio que yo tenga.", challenge: "Respira tranquila, amor; aquí estoy siempre para cuidarte y abrazarte." },
+      { day: 5, category: "Rumbo Contigo", title: "Trineo Directo a Tu Corazón", message: "No importa qué tan lejos parezca el camino, mi destino favorito siempre eres tú.", challenge: "Regálate hoy un ratito para consentirte como la reina que eres para mí." },
+      { day: 6, category: "Luz de Mi Vida", title: "Esfera Brillando por Ti", message: "Entre todas las luces de diciembre, nada ilumina mi mundo como tu mirada y tu sonrisa.", challenge: "Sonríe hoy, mi amorcito, que tu felicidad es mi mayor alegría." },
+      { day: 7, category: "Magia Tropical", title: "Mango Loco de Amor", message: "Me fascina esa mezcla perfecta entre tu dulzura infinita y la chispa tan tuya que me enamora.", challenge: "Hoy solo quiero recordarte cuánto te quiero y lo importante que eres en mi vida." },
+      { day: 8, category: "Carga de Amor", title: "Batería Llena de Ti", message: "Pensar en ti o escucharte me recarga el alma al 100% incluso en los días más largos.", challenge: "Cuando abras esto, mándame un mensajito, mi cielo, que me encanta saber de ti." },
+      { day: 9, category: "Dulce Compañía", title: "Jengibre con Todo Mi Cariño", message: "Todo sabe más dulce y se siente más bonito cuando lo comparto contigo, mi amor.", challenge: "Date un gustito rico hoy y disfruta de un momento lindo para ti." },
+      { day: 10, category: "Chispa de Amor", title: "Reno Iluminando Nuestro Camino", message: "Gracias por iluminar mis días con tanta ternura y por hacerme sentir tan amado.", challenge: "Hoy te pienso con una sonrisa enorme en la cara, mi amorcito." },
+      { day: 11, category: "Calor de Hogar", title: "Ponche Tibio de Abrazos", message: "En los días fríos de invierno, lo que más abrigo me da es el cariño tan bonito que me das.", challenge: "Cierra un segundo los ojos y siente un abrazo largo y calentito de mi parte." },
+      { day: 12, category: "Mitad del Camino", title: "Corona de Nuestro Amor", message: "Ya llegamos a la mitad de diciembre y sigo queriéndote y eligiéndote con más amor cada día.", challenge: "Celebremos este día con un pensamiento lleno de cariño por lo que compartimos." },
+      { day: 13, category: "Aventura Juntos", title: "Deslizándonos de la Mano", message: "Contigo quiero vivir mil risas, paseos y momentos inolvidables que atesoremos siempre.", challenge: "Cuenta conmigo en todo momento, mi love; jamás estás sola." },
+      { day: 14, category: "Cómplice del Alma", title: "Pingüino Enamorado", message: "Como los pingüinos que eligen a su compañero de vida, yo te elijo a ti hoy y siempre.", challenge: "Te mando un beso bien dulce para acompañarte en este día." },
+      { day: 15, category: "Noche Iluminada", title: "Guirnalda de Te Quiero", message: "Cada luz encendida en diciembre me recuerda lo bonito y bendecido que es tenerte conmigo.", challenge: "Mira las luces esta noche y guarda un deseo bonito en tu corazón." },
+      { day: 16, category: "Abrigo y Café", title: "Espresso Tibio para Tu Día", message: "Deseo que tengas un día suave, bonito y rodeado de cosas que te hagan bien.", challenge: "Cuídate mucho hoy, amor; tu sonrisa y tu bienestar son lo más valioso para mí." },
+      { day: 17, category: "Nieve Suave", title: "Muñeco de Nieve Tierno", message: "Qué hermoso es poder ser tiernos, reírnos y mimarnos sin importar el paso del tiempo.", challenge: "Tómate hoy unos minutos de calma para descansar y consentirte." },
+      { day: 18, category: "Regalo del Corazón", title: "Caja Llena de Amor", message: "Si pudiera envolver todo el amor que siento por ti, no alcanzaría ninguna caja del universo.", challenge: "Hoy te amo un poquito más que ayer, y mañana aún más, mi vida." },
+      { day: 19, category: "Estrella de Deseos", title: "Estrella Fugaz por Nosotros", message: "Cada estrella que veo me hace soñar con todos los momentos bonitos que aún nos faltan vivir.", challenge: "Piensa en un sueño que te ilusione mucho; yo te apoyo siempre." },
+      { day: 20, category: "Fuerza y Dulzura", title: "Cascanueces de Tu Sonrisa", message: "Admiro tu corazón, tu valentía y esa forma tan única y encantadora que tienes de ser.", challenge: "Siéntete muy orgullosa de ti, mi amorcito, eres increíble." },
+      { day: 21, category: "Calcetín de Recuerdos", title: "Lleno de Momentos Contigo", message: "Cada instante a tu lado es un tesoro que guardo con muchísimo amor en lo más profundo de mí.", challenge: "Hoy te dedico todo mi cariño y mis mejores pensamientos." },
+      { day: 22, category: "Cuenta Regresiva", title: "Casi Nochebuena a Tu Lado", message: "Se acerca la Navidad y mi mayor felicidad sigue siendo poder compartir este tiempo contigo.", challenge: "Disfruta estos días previos con paz, amor y alegría en el corazón." },
+      { day: 23, category: "Víspera de Amor", title: "Campanas Sonando por Ti", message: "Mañana es Nochebuena y quiero que sepas que eres el regalo más bonito de mi año.", challenge: "Prepárate para una noche mágica, amorcito; te amo con toda mi alma." },
+      { day: 24, category: "Gran Final • Nochebuena", title: "¡Feliz Navidad, Mi Amor!", message: "Llegó el día 24 y aquí tienes 10 cosas que amo de ti, junto con todo mi amor en esta Nochebuena.", challenge: "¡Feliz Navidad, mi amorcito! Gracias por ser tú y por hacerme tan feliz." }
+    ];
+
+    // =========================================================================
+    // 4. PERSISTENCIA EN LOCALSTORAGE + AUDIO WEB AUDIO SEGURO
+    // =========================================================================
+    const STORAGE_KEY = "adviento_monster_energy_xmas_v3";
+    const GIFTS_STORAGE_KEY = "adviento_monster_gifts_state_v3";
+    let openedDays = new Set();
+    let giftsState = {};
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) openedDays = new Set(parsed);
+        }
+      } catch (e) {
+        openedDays = new Set();
+      }
+      try {
+        const rawGifts = localStorage.getItem(GIFTS_STORAGE_KEY);
+        if (rawGifts) {
+          const parsedGifts = JSON.parse(rawGifts);
+          if (parsedGifts && typeof parsedGifts === "object") giftsState = parsedGifts;
+        }
+      } catch (e) {
+        giftsState = {};
+      }
+    }
+
+    function saveOpenedDays() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
+      } catch (e) {}
+    }
+
+    function saveGiftsState() {
+      try {
+        localStorage.setItem(GIFTS_STORAGE_KEY, JSON.stringify(giftsState));
+      } catch (e) {}
+    }
+
+    function getFormattedNow() {
+      try {
+        return new Date().toLocaleString("es-AR", {
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (e) {
+        return "Hoy";
+      }
+    }
+
+    function playTone(freq = 523.25, duration = 0.25, type = "triangle", volume = 0.1) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.04);
+        osc.onended = () => {
+          try { ctx.close(); } catch (err) {}
+        };
+      } catch (e) {}
+    }
+
+    function playCanOpenChime() {
+      [659.25, 830.61, 987.77].forEach((freq, i) => {
+        setTimeout(() => playTone(freq, 0.3, "triangle", 0.08), i * 65);
+      });
+    }
+
+    // =========================================================================
+    // 5. PARTÍCULAS FESTIVAS GLOBALES (CORAZONES, CONFETI, FUEGOS)
+    // =========================================================================
+    const fxCanvas = document.getElementById("fxOverlayCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let fxParticles = [];
+    let fxAnimId = null;
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnBurst(x, y, mode = "confetti", count = 40) {
+      const palette = ["#95d600", "#39ff14", "#e6192e", "#f8fafc", "#facc15"];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = mode === "firework" ? (2.2 + Math.random() * 5.0) : (1.8 + Math.random() * 4.2);
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (mode === "hearts" ? 2.2 : 1.2),
+          gravity: mode === "hearts" ? 0.06 : 0.14,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.014,
+          size: mode === "hearts" ? (8 + Math.random() * 6) : (4 + Math.random() * 5),
+          color: palette[Math.floor(Math.random() * palette.length)],
+          mode,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!fxAnimId) runFxLoop();
+    }
+
+    function drawHeartShape(ctx, x, y, s, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s * 0.6, -s * 0.2, -s * 1.1, s * 0.35, 0, s * 1.1);
+      ctx.bezierCurveTo(s * 1.1, s * 0.35, s * 0.6, -s * 0.2, 0, s * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function runFxLoop() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rot += p.vrot;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          fxParticles.splice(i, 1);
+          continue;
+        }
+
+        if (p.mode === "hearts") {
+          drawHeartShape(fxCtx, p.x, p.y, p.size, p.color, p.life);
+        } else if (p.mode === "firework") {
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          fxCtx.shadowColor = p.color;
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size * 0.48, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        } else {
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6);
+          fxCtx.restore();
+        }
+      }
+
+      if (fxParticles.length > 0) {
+        fxAnimId = requestAnimationFrame(runFxLoop);
+      } else {
+        fxAnimId = null;
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERIZADO DE LAS 24 PUERTAS (BLOQUEO ESTRICTO POR FECHA)
+    // =========================================================================
+    const calendarGrid = document.getElementById("calendarGrid");
+    const TEXTURES = ["card-texture-carbon", "card-texture-candystripe", "card-texture-frost"];
+
+    function renderGrid() {
+      const now = new Date();
+      calendarGrid.innerHTML = "";
+
+      ADVENT_DAYS.forEach((item, index) => {
+        const unlocked = isDayUnlocked(item.day, now);
+        const isOpen = unlocked && openedDays.has(item.day);
+        const texture = TEXTURES[index % TEXTURES.length];
+        const isSpecial = item.day === 24 || item.day === 1 || item.day === 12;
+
+        const cardWrapper = document.createElement("div");
+        cardWrapper.className = "door-perspective";
+
+        const borderStyle = isSpecial && unlocked
+          ? "border:1.5px solid rgba(149,214,0,0.82);box-shadow:0 0 16px rgba(149,214,0,0.28);"
+          : "border:1.5px solid rgba(203,213,225,0.22);";
+
+        const numClass = isSpecial && unlocked
+          ? "door-num door-num-special font-monster"
+          : unlocked
+            ? "door-num door-num-normal font-monster"
+            : "door-num door-num-locked font-monster";
+
+        cardWrapper.innerHTML = `
+          <div class="door-card">
+            <button
+              type="button"
+              data-open-day="${item.day}"
+              aria-label="Ver sorpresa del día ${item.day}"
+              class="door-inside"
+            >
+              <div class="door-inside-svg">${UNIQUE_DAY_SVGS[item.day]}</div>
+              <span class="door-inside-day">Día ${item.day}</span>
+              <span class="door-inside-title">${item.title}</span>
+            </button>
+
+            <div
+              data-door-leaf="${item.day}"
+              role="button"
+              tabindex="0"
+              aria-disabled="${!unlocked}"
+              aria-label="${unlocked ? `Abrir día ${item.day}` : `Día ${item.day} bloqueado hasta su fecha`}"
+              class="door-leaf can-rim-border ${isOpen ? "is-open" : ""} ${!unlocked ? "is-locked" : ""} ${texture}"
+              style="${borderStyle}"
+            >
+              <div class="door-top-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:${unlocked ? "rgba(149,214,0,0.82)" : "#64748b"};" aria-hidden="true">
+                  <path d="M5 3l2 2-1 15 2 2 1-16-2-3zm6-1l2 2-1 17 2 2 1-18-2-3zm6 1l2 2-1 15 2 2 1-16-2-3z" />
+                </svg>
+                ${unlocked
+                  ? `<span style="width:6px;height:6px;border-radius:9999px;background:${isSpecial ? "#e6192e" : "rgba(149,214,0,0.78)"};${isSpecial ? "box-shadow:0 0 6px #e6192e;" : ""}"></span>`
+                  : `<span style="font-size:11px;" title="Bloqueado hasta el día ${item.day}">🔒</span>`
+                }
+              </div>
+
+              <div class="door-num-wrap">
+                <span class="${numClass}">${item.day}</span>
+              </div>
+
+              <div class="door-bottom-row">
+                <span style="font-size:9px;text-transform:uppercase;letter-spacing:0.2em;color:#94a3b8;font-weight:700;">DIC</span>
+                <span style="font-size:10px;color:rgba(226,232,240,0.82);">${unlocked ? "❄️" : "⏳"}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        calendarGrid.appendChild(cardWrapper);
+      });
+    }
+
+    // =========================================================================
+    // 7. MOTOR DE LOS 24 REGALOS INTERACTIVOS Y LIMPIEZA TOTAL
+    // =========================================================================
+    const surpriseModal = document.getElementById("surpriseModal");
+    const modalDayBadge = document.getElementById("modalDayBadge");
+    const modalIllustration = document.getElementById("modalIllustration");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMessage = document.getElementById("modalMessage");
+    const modalChallenge = document.getElementById("modalChallenge");
+
+    const dayOneSongBox = document.getElementById("dayOneSongBox");
+    const dayOneDedicationText = document.getElementById("dayOneDedicationText");
+    const dayOneYoutubeContainer = document.getElementById("dayOneYoutubeContainer");
+    const dayOneYoutubeLink = document.getElementById("dayOneYoutubeLink");
+
+    const dayTwoPhotoBox = document.getElementById("dayTwoPhotoBox");
+    const dayTwoPhotoImg = document.getElementById("dayTwoPhotoImg");
+    const dayTwoPhotoFallback = document.getElementById("dayTwoPhotoFallback");
+    const dayTwoDedicationText = document.getElementById("dayTwoDedicationText");
+
+    const dayTwentyFourLoveBox = document.getElementById("dayTwentyFourLoveBox");
+    const tenThingsList = document.getElementById("tenThingsList");
+    const giftInteractiveContainer = document.getElementById("giftInteractiveContainer");
+
+    let activeGiftCleanup = null;
+
+    function cleanupActiveGift() {
+      if (typeof activeGiftCleanup === "function") {
+        try {
+          activeGiftCleanup();
+        } catch (e) {}
+        activeGiftCleanup = null;
+      }
+      if (dayOneYoutubeContainer) {
+        dayOneYoutubeContainer.innerHTML = "";
+      }
+      if (giftInteractiveContainer) {
+        giftInteractiveContainer.innerHTML = "";
+      }
+    }
+
+    function setupDayTwoPhoto() {
+      dayTwoDedicationText.textContent = DAY_TWO_PHOTO_TEXT;
+      dayTwoPhotoImg.style.display = "block";
+      dayTwoPhotoFallback.style.display = "none";
+      let attempt = 0;
+
+      dayTwoPhotoImg.onerror = function onImgErr() {
+        attempt += 1;
+        if (attempt < DAY_TWO_PHOTO_CANDIDATES.length) {
+          dayTwoPhotoImg.src = DAY_TWO_PHOTO_CANDIDATES[attempt];
+        } else {
+          dayTwoPhotoImg.onerror = null;
+          dayTwoPhotoImg.style.display = "none";
+          dayTwoPhotoFallback.style.display = "block";
+        }
+      };
+
+      dayTwoPhotoImg.src = DAY_TWO_PHOTO_CANDIDATES[0];
+    }
+
+    function renderRedeemableCoupon(container, config) {
+      const stateKey = `coupon_${config.id}`;
+      const saved = giftsState[stateKey];
+      const isRedeemed = Boolean(saved && saved.redeemed);
+      const isGold = Boolean(config.gold);
+
+      container.innerHTML = `
+        <div class="coupon-box ${isGold ? "is-gold" : ""}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;color:${isGold ? "#facc15" : "#95d600"};">🎟️ ${config.tag}</span>
+            <span style="font-size:10px;font-family:monospace;color:#94a3b8;">#MONSTER-${String(config.day).padStart(2, "0")}</span>
+          </div>
+          <div class="font-monster" style="font-size:15px;font-weight:800;color:#ffffff;text-transform:uppercase;line-height:1.25;margin-bottom:4px;">
+            ${config.title}
+          </div>
+          <p style="margin:0 0 12px;font-size:11px;color:#cbd5e1;line-height:1.45;">${config.subtitle}</p>
+          ${isRedeemed ? `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;background:rgba(149,214,0,0.14);border:1px solid rgba(149,214,0,0.6);padding:8px 12px;">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#95d600;text-transform:uppercase;letter-spacing:0.08em;">✔ VALE CANJEADO</div>
+                <div style="font-size:10px;color:#cbd5e1;">Activado: ${saved.date}</div>
+              </div>
+              <span class="stamp-badge font-monster">OFICIAL</span>
+            </div>
+          ` : `
+            <button type="button" data-redeem-btn class="${isGold ? "btn-green" : "btn-red"}" style="width:100%;">
+              ${config.btnText || "Canjear Vale Ahora ✨"}
+            </button>
+          `}
+        </div>
+      `;
+
+      const btn = container.querySelector("[data-redeem-btn]");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const rect = btn.getBoundingClientRect();
+          giftsState[stateKey] = { redeemed: true, date: getFormattedNow() };
+          saveGiftsState();
+          playCanOpenChime();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, "confetti", 46);
+          renderRedeemableCoupon(container, config);
+        });
+      }
+    }
+
+    function renderScratchCard(container, config) {
+      const stateKey = `scratch_${config.id}`;
+      const alreadyScratched = Boolean(giftsState[stateKey]);
+
+      container.innerHTML = `
+        <div class="gift-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;">🪙 ${config.header}</span>
+            <span data-scratch-hint style="font-size:10px;color:#94a3b8;">${alreadyScratched ? "¡Descubierto!" : "Desliza tu dedo para raspar"}</span>
+          </div>
+          <div style="position:relative;width:100%;height:112px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.16);background:linear-gradient(90deg,#131c16,#1c1014,#131c16);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;user-select:none;">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#95d600;margin-bottom:3px;">${config.prizeTag}</div>
+            <div class="font-monster" style="font-size:14px;font-weight:800;color:#ffffff;line-height:1.2;">${config.prizeText}</div>
+            <div style="font-size:10px;color:#fda4af;margin-top:4px;">${config.prizeSub}</div>
+            <canvas data-scratch-canvas style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:${alreadyScratched ? "none" : "block"};"></canvas>
+          </div>
+        </div>
+      `;
+
+      if (alreadyScratched) return;
+
+      const canvas = container.querySelector("[data-scratch-canvas]");
+      const hint = container.querySelector("[data-scratch-hint]");
+      const ctx = canvas.getContext("2d");
+      let isDrawing = false;
+      let revealed = false;
+
+      function setupFoil() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(240, Math.floor(rect.width || 280));
+        canvas.height = Math.max(100, Math.floor(rect.height || 112));
+
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, "#94a3b8");
+        grad.addColorStop(0.5, "#e2e8f0");
+        grad.addColorStop(1, "#64748b");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(149, 214, 0, 0.35)";
+        ctx.lineWidth = 3;
+        for (let i = -canvas.height; i < canvas.width; i += 22) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + canvas.height, canvas.height);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#060807";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("⚡ RASPA AQUÍ CON TU DEDO ⚡", canvas.width / 2, canvas.height / 2);
+      }
+
+      const foilRaf = requestAnimationFrame(setupFoil);
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function checkRevealProgress() {
+        if (revealed) return;
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        const totalSampled = imgData.length / 16;
+        for (let i = 3; i < imgData.length; i += 16) {
+          if (imgData[i] < 128) transparentPixels++;
+        }
+        if (transparentPixels / totalSampled > 0.45) {
+          revealed = true;
+          canvas.style.display = "none";
+          hint.textContent = "¡Premio Desbloqueado!";
+          giftsState[stateKey] = true;
+          saveGiftsState();
+          playCanOpenChime();
+          const rect = container.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, "confetti", 42);
+        }
+      }
+
+      function scratchAt(e) {
+        if (!isDrawing || revealed) return;
+        e.preventDefault();
+        const { x, y } = getCoords(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 18, 0, Math.PI * 2);
+        ctx.fill();
+        checkRevealProgress();
+      }
+
+      const onDown = (e) => { isDrawing = true; scratchAt(e); };
+      const onUp = () => { isDrawing = false; };
+
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("pointermove", scratchAt);
+      window.addEventListener("pointerup", onUp);
+
+      activeGiftCleanup = () => {
+        cancelAnimationFrame(foilRaf);
+        window.removeEventListener("pointerup", onUp);
+      };
+    }
+
+    function renderInteractiveGift(dayNum, container) {
+      cleanupActiveGift();
+
+      switch (dayNum) {
+        case 1: {
+          const count = giftsState.day1_hearts || 0;
+          container.innerHTML = `
+            <div class="gift-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;">💚 Lluvia de Amor Verde Neón</div>
+                <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">Corazones enviados: <strong data-heart-count style="color:#ffffff;">${count}</strong></div>
+              </div>
+              <button type="button" data-heart-btn class="btn-green" style="flex-shrink:0;">💚 Enviar Amor</button>
+            </div>
+          `;
+          const btn = container.querySelector("[data-heart-btn]");
+          const label = container.querySelector("[data-heart-count]");
+          btn.addEventListener("click", () => {
+            giftsState.day1_hearts = (giftsState.day1_hearts || 0) + 1;
+            saveGiftsState();
+            label.textContent = giftsState.day1_hearts;
+            playTone(659.25, 0.2, "triangle", 0.09);
+            const r = btn.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top, "hearts", 22);
+          });
+          break;
+        }
+
+        case 2: {
+          renderRedeemableCoupon(container, {
+            id: "day2_ultra",
+            day: 2,
+            tag: "Vale Especial • Recuerdo",
+            title: "1 Monster Ultra Blanca Juntos",
+            subtitle: "Válido para compartir una lata bien helada mirando el cielo juntos, my love.",
+            btnText: "Canjear Monster Blanca 🤍"
+          });
+          break;
+        }
+
+        case 3: {
+          renderScratchCard(container, {
+            id: "day3_snack",
+            header: "Rasca y Gana • Día 3",
+            prizeTag: "🎁 ¡Ganaste un Vale Dulce!",
+            prizeText: "1 Merienda o Snack Navideño",
+            prizeSub: "Invitación con todo mi cariño para endulzarte el día"
+          });
+          break;
+        }
+
+        case 4: {
+          const plans = [
+            { label: "Peli + Manta", color: "#95d600" },
+            { label: "Paseo Nocturno", color: "#e6192e" },
+            { label: "Noche de Juegos", color: "#1e293b" },
+            { label: "Postre Helado", color: "#39ff14" },
+            { label: "Música & Chill", color: "#b91c1c" },
+            { label: "Cita Sorpresa", color: "#0f172a" }
+          ];
+          const savedResult = giftsState.day4_plan || "";
+          let currentDeg = 0;
+          let spinning = false;
+          let spinTimeout = null;
+
+          const gradientStops = plans.map((p, idx) => {
+            const start = (idx * 360) / plans.length;
+            const end = ((idx + 1) * 360) / plans.length;
+            return `${p.color} ${start}deg ${end}deg`;
+          }).join(", ");
+
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">🎡 Ruleta de Planes Juntos</div>
+              <div style="position:relative;width:136px;height:136px;margin:0 auto 10px;">
+                <div style="position:absolute;top:-7px;left:50%;transform:translateX(-50%);z-index:10;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #ffffff;"></div>
+                <div data-wheel style="width:100%;height:100%;border-radius:9999px;border:4px solid #e2e8f0;box-shadow:0 0 20px rgba(149,214,0,0.35);transition:transform 2.6s cubic-bezier(0.22,1,0.36,1);display:flex;align-items:center;justify-content:center;background:conic-gradient(${gradientStops});">
+                  <div style="width:36px;height:36px;border-radius:9999px;background:#060807;border:2px solid #95d600;display:flex;align-items:center;justify-content:center;font-size:13px;color:#95d600;">💚</div>
+                </div>
+              </div>
+              <div data-wheel-result style="font-size:12px;font-weight:700;color:#ffffff;min-height:18px;margin-bottom:8px;">
+                ${savedResult ? `✨ Plan elegido: <span style="color:#95d600;">${savedResult}</span>` : "Gira la ruleta para elegir nuestro plan"}
+              </div>
+              <button type="button" data-spin-btn class="btn-green" style="width:100%;">Girar Ruleta 🎯</button>
+            </div>
+          `;
+
+          const wheel = container.querySelector("[data-wheel]");
+          const resultEl = container.querySelector("[data-wheel-result]");
+          const spinBtn = container.querySelector("[data-spin-btn]");
+
+          spinBtn.addEventListener("click", () => {
+            if (spinning) return;
+            spinning = true;
+            spinBtn.disabled = true;
+            playTone(440, 0.15, "triangle", 0.08);
+            const sliceDeg = 360 / plans.length;
+            const chosenIndex = Math.floor(Math.random() * plans.length);
+            const targetAngle = 360 - (chosenIndex * sliceDeg + sliceDeg / 2);
+            currentDeg += 1440 + ((targetAngle - (currentDeg % 360) + 360) % 360);
+            wheel.style.transform = `rotate(${currentDeg}deg)`;
+
+            spinTimeout = setTimeout(() => {
+              spinning = false;
+              spinBtn.disabled = false;
+              const chosenPlan = plans[chosenIndex].label;
+              giftsState.day4_plan = chosenPlan;
+              saveGiftsState();
+              resultEl.innerHTML = `✨ Plan elegido: <span style="color:#95d600;">${chosenPlan}</span>`;
+              playCanOpenChime();
+              const r = wheel.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 34);
+            }, 2650);
+          });
+
+          activeGiftCleanup = () => clearTimeout(spinTimeout);
+          break;
+        }
+
+        case 5: {
+          renderRedeemableCoupon(container, {
+            id: "day5_massage",
+            day: 5,
+            tag: "Vale VIP • Relax Total",
+            title: "1 Masaje Relajante + Monster Fría",
+            subtitle: "Sesión llena de mimos y cariño para consentirte como mereces.",
+            btnText: "Activar Masaje + Monster ⚡"
+          });
+          break;
+        }
+
+        case 6: {
+          const best = giftsState.day6_best || 0;
+          container.innerHTML = `
+            <div class="gift-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:8px;">
+                <span style="color:#95d600;">🥫 Atrapa Latas (25s)</span>
+                <span style="color:#cbd5e1;">Puntos: <strong data-g6-score style="color:#ffffff;">0</strong> • Récord: <strong data-g6-best style="color:#95d600;">${best}</strong></span>
+              </div>
+              <div style="position:relative;width:100%;height:156px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.16);background:#060807;">
+                <canvas data-g6-canvas style="width:100%;height:100%;display:block;touch-action:none;"></canvas>
+                <div data-g6-overlay style="position:absolute;inset:0;background:rgba(0,0,0,0.78);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;">
+                  <p style="margin:0 0 8px;font-size:12px;color:#e2e8f0;">Mueve la cesta con tu dedo y atrapa las latas verdes (evita el carbón).</p>
+                  <button type="button" data-g6-start class="btn-green">Jugar Ahora 🎮</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const canvas = container.querySelector("[data-g6-canvas]");
+          const overlay = container.querySelector("[data-g6-overlay]");
+          const startBtn = container.querySelector("[data-g6-start]");
+          const scoreEl = container.querySelector("[data-g6-score]");
+          const bestEl = container.querySelector("[data-g6-best]");
+          const ctx = canvas.getContext("2d");
+          let animId = null;
+          let timerId = null;
+
+          function startGame6() {
+            clearInterval(timerId);
+            cancelAnimationFrame(animId);
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = Math.max(250, Math.floor(rect.width || 280));
+            canvas.height = Math.max(150, Math.floor(rect.height || 156));
+            overlay.style.display = "none";
+
+            let score = 0;
+            let timeLeft = 25;
+            let playerX = canvas.width / 2;
+            const items = [];
+            scoreEl.textContent = "0";
+
+            function movePlayer(clientX) {
+              const r = canvas.getBoundingClientRect();
+              playerX = Math.max(24, Math.min(canvas.width - 24, ((clientX - r.left) / r.width) * canvas.width));
+            }
+
+            const onPointerMove = (e) => {
+              const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+              movePlayer(cx);
+            };
+            canvas.addEventListener("pointermove", onPointerMove);
+            canvas.addEventListener("touchmove", onPointerMove, { passive: true });
+
+            timerId = setInterval(() => {
+              timeLeft--;
+              if (timeLeft <= 0) endGame6();
+            }, 1000);
+
+            function endGame6() {
+              clearInterval(timerId);
+              cancelAnimationFrame(animId);
+              canvas.removeEventListener("pointermove", onPointerMove);
+              canvas.removeEventListener("touchmove", onPointerMove);
+              if (score > (giftsState.day6_best || 0)) {
+                giftsState.day6_best = score;
+                saveGiftsState();
+                bestEl.textContent = score;
+              }
+              overlay.style.display = "flex";
+              overlay.innerHTML = `
+                <div class="font-monster" style="font-size:15px;font-weight:800;color:#95d600;margin-bottom:4px;">¡Tiempo! ${score} pts</div>
+                <p style="margin:0 0 8px;font-size:11px;color:#cbd5e1;">Récord personal: ${giftsState.day6_best || score} pts</p>
+                <button type="button" data-g6-restart class="btn-green">Jugar de Nuevo ↻</button>
+              `;
+              overlay.querySelector("[data-g6-restart]").addEventListener("click", startGame6);
+            }
+
+            function loop6() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              if (Math.random() < 0.055) {
+                items.push({
+                  x: 18 + Math.random() * (canvas.width - 36),
+                  y: -15,
+                  vy: 2.2 + Math.random() * 1.8,
+                  bad: Math.random() < 0.25
+                });
+              }
+
+              ctx.fillStyle = "#e6192e";
+              ctx.fillRect(playerX - 24, canvas.height - 18, 48, 12);
+              ctx.fillStyle = "#95d600";
+              ctx.fillRect(playerX - 24, canvas.height - 21, 48, 3);
+
+              for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i];
+                it.y += it.vy;
+
+                if (it.bad) {
+                  ctx.fillStyle = "#64748b";
+                  ctx.beginPath();
+                  ctx.arc(it.x, it.y, 8, 0, Math.PI * 2);
+                  ctx.fill();
+                } else {
+                  ctx.fillStyle = "#0d120f";
+                  ctx.strokeStyle = "#39ff14";
+                  ctx.lineWidth = 2;
+                  ctx.fillRect(it.x - 7, it.y - 11, 14, 22);
+                  ctx.strokeRect(it.x - 7, it.y - 11, 14, 22);
+                }
+
+                if (it.y >= canvas.height - 26 && it.y <= canvas.height - 6 && Math.abs(it.x - playerX) < 30) {
+                  if (it.bad) {
+                    score = Math.max(0, score - 2);
+                    playTone(180, 0.14, "sawtooth", 0.08);
+                  } else {
+                    score += 1;
+                    playTone(740, 0.1, "triangle", 0.07);
+                  }
+                  scoreEl.textContent = score;
+                  items.splice(i, 1);
+                  continue;
+                }
+
+                if (it.y > canvas.height + 20) items.splice(i, 1);
+              }
+
+              ctx.fillStyle = "#f8fafc";
+              ctx.font = "bold 11px sans-serif";
+              ctx.fillText(`⏱ ${timeLeft}s`, 10, 16);
+
+              animId = requestAnimationFrame(loop6);
+            }
+
+            activeGiftCleanup = () => {
+              clearInterval(timerId);
+              cancelAnimationFrame(animId);
+              canvas.removeEventListener("pointermove", onPointerMove);
+              canvas.removeEventListener("touchmove", onPointerMove);
+            };
+            loop6();
+          }
+
+          startBtn.addEventListener("click", startGame6);
+          break;
+        }
+
+        case 7: {
+          const unlocked = Boolean(giftsState.day7_unlocked);
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">💌 Sobre Sellado de Amor</div>
+              <div data-env-locked style="display:${unlocked ? "none" : "block"};">
+                <p style="margin:0 0 10px;font-size:12px;color:#cbd5e1;">Mantén presionado el sello durante <strong>2 segundos</strong> para abrir la carta oculta:</p>
+                <button type="button" data-hold-btn style="position:relative;width:100%;padding:12px 16px;border-radius:12px;background:#161f19;border:1px solid rgba(149,214,0,0.6);color:#ffffff;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;overflow:hidden;user-select:none;touch-action:none;cursor:pointer;">
+                  <span data-hold-bar style="position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,rgba(149,214,0,0.45),rgba(57,255,20,0.55));pointer-events:none;"></span>
+                  <span style="position:relative;z-index:2;">🔒 Mantén Presionado (2s)</span>
+                </button>
+              </div>
+              <div data-env-open style="display:${unlocked ? "block" : "none"};border-radius:12px;background:linear-gradient(135deg,#18221b,#1d0f14);border:1px solid rgba(149,214,0,0.5);padding:12px;text-align:left;">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#fda4af;margin-bottom:4px;">Para ti, mi persona favorita:</div>
+                <p style="margin:0;font-size:12px;color:#ffffff;line-height:1.5;">
+                  "Incluso en los días más fríos de diciembre, tu sonrisa me da más energía que mil latas juntas. Gracias por cada risa, cada abrazo y por hacer que cada momento a tu lado sea mágico. Te quiero muchísimo." 💚🎄
+                </p>
+              </div>
+            </div>
+          `;
+
+          if (unlocked) break;
+
+          const holdBtn = container.querySelector("[data-hold-btn]");
+          const holdBar = container.querySelector("[data-hold-bar]");
+          const lockedBox = container.querySelector("[data-env-locked]");
+          const openBox = container.querySelector("[data-env-open]");
+          let holdStart = 0;
+          let holdRaf = null;
+
+          function updateHold(now) {
+            if (!holdStart) return;
+            const elapsed = now - holdStart;
+            const pct = Math.min(100, (elapsed / 2000) * 100);
+            holdBar.style.width = `${pct}%`;
+
+            if (pct >= 100) {
+              holdStart = 0;
+              giftsState.day7_unlocked = true;
+              saveGiftsState();
+              lockedBox.style.display = "none";
+              openBox.style.display = "block";
+              playCanOpenChime();
+              const r = openBox.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "hearts", 30);
+              return;
+            }
+            holdRaf = requestAnimationFrame(updateHold);
+          }
+
+          function startHold(e) {
+            e.preventDefault();
+            holdStart = performance.now();
+            holdRaf = requestAnimationFrame(updateHold);
+          }
+
+          function cancelHold() {
+            holdStart = 0;
+            cancelAnimationFrame(holdRaf);
+            if (holdBar) holdBar.style.width = "0%";
+          }
+
+          holdBtn.addEventListener("pointerdown", startHold);
+          holdBtn.addEventListener("pointerup", cancelHold);
+          holdBtn.addEventListener("pointerleave", cancelHold);
+          holdBtn.addEventListener("pointercancel", cancelHold);
+          activeGiftCleanup = cancelHold;
+          break;
+        }
+
+        case 8: {
+          const cravings = [
+            { icon: "🥤", name: "Monster Ultra Helada" },
+            { icon: "☕", name: "Chocolate Caliente con Malvaviscos" },
+            { icon: "🍪", name: "Galletas Navideñas Recién Horneadas" },
+            { icon: "🍦", name: "Helado o Batido Cremoso" },
+            { icon: "🧇", name: "Waffles o Panqueques Dulces" },
+            { icon: "🍫", name: "Chocolates & Bombones Festivos" }
+          ];
+          const saved = giftsState.day8_craving;
+          let diceInterval = null;
+
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">🎲 Dado del Antojo del Día</div>
+              <div data-dice-box style="width:64px;height:64px;margin:0 auto 8px;border-radius:16px;background:#151e18;border:2px solid #95d600;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 16px rgba(149,214,0,0.3);transition:transform 0.1s ease;">
+                ${saved ? saved.icon : "🎲"}
+              </div>
+              <div data-dice-label style="font-size:12px;font-weight:700;color:#ffffff;margin-bottom:10px;">
+                ${saved ? `Antojo elegido: <span style="color:#95d600;">${saved.name}</span>` : "Lanza el dado para elegir tu antojo"}
+              </div>
+              <button type="button" data-dice-btn class="btn-red" style="width:100%;">Lanzar Dado 🎲</button>
+            </div>
+          `;
+
+          const diceBox = container.querySelector("[data-dice-box]");
+          const diceLabel = container.querySelector("[data-dice-label]");
+          const diceBtn = container.querySelector("[data-dice-btn]");
+
+          diceBtn.addEventListener("click", () => {
+            diceBtn.disabled = true;
+            let ticks = 0;
+            clearInterval(diceInterval);
+            diceInterval = setInterval(() => {
+              const temp = cravings[ticks % cravings.length];
+              diceBox.textContent = temp.icon;
+              diceBox.style.transform = `rotate(${ticks % 2 === 0 ? 12 : -12}deg) scale(1.08)`;
+              playTone(380 + ticks * 45, 0.08, "triangle", 0.06);
+              ticks++;
+              if (ticks > 10) {
+                clearInterval(diceInterval);
+                const pick = cravings[Math.floor(Math.random() * cravings.length)];
+                diceBox.textContent = pick.icon;
+                diceBox.style.transform = "rotate(0deg) scale(1)";
+                diceLabel.innerHTML = `Antojo elegido: <span style="color:#95d600;">${pick.name}</span>`;
+                giftsState.day8_craving = pick;
+                saveGiftsState();
+                diceBtn.disabled = false;
+                playCanOpenChime();
+              }
+            }, 75);
+          });
+
+          activeGiftCleanup = () => clearInterval(diceInterval);
+          break;
+        }
+
+        case 9: {
+          const notes = [
+            { note: "Do", freq: 261.63 },
+            { note: "Re", freq: 293.66 },
+            { note: "Mi", freq: 329.63 },
+            { note: "Fa", freq: 349.23 },
+            { note: "Sol", freq: 392.00 },
+            { note: "La", freq: 440.00 },
+            { note: "Si", freq: 493.88 },
+            { note: "Do5", freq: 523.25 }
+          ];
+          const jingleMelody = [2, 2, 2, 2, 2, 2, 2, 4, 0, 1, 2];
+          let melodyTimer = null;
+
+          container.innerHTML = `
+            <div class="gift-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;">🎹 Synth Navideño 8 Teclas</span>
+                <button type="button" data-demo-melody class="btn-red" style="padding:5px 10px;font-size:10px;">▶ Jingle Bells</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;height:78px;">
+                ${notes.map((n, idx) => `
+                  <button type="button" data-note-idx="${idx}" style="height:100%;border:none;border-radius:8px;background:linear-gradient(180deg,#f8fafc,#cbd5e1);color:#060807;font-weight:800;font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;cursor:pointer;transition:transform 0.1s ease,background 0.1s ease;">
+                    <span>${n.note}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+
+          const keyBtns = container.querySelectorAll("[data-note-idx]");
+          function triggerNote(idx) {
+            const n = notes[idx];
+            if (!n) return;
+            playTone(n.freq, 0.35, "triangle", 0.12);
+            const btn = keyBtns[idx];
+            if (btn) {
+              btn.style.background = "linear-gradient(180deg,#95d600,#39ff14)";
+              btn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                btn.style.background = "linear-gradient(180deg,#f8fafc,#cbd5e1)";
+                btn.style.transform = "scale(1)";
+              }, 160);
+            }
+          }
+
+          keyBtns.forEach((btn) => {
+            btn.addEventListener("pointerdown", (e) => {
+              e.preventDefault();
+              triggerNote(Number(btn.dataset.noteIdx));
+            });
+          });
+
+          container.querySelector("[data-demo-melody]").addEventListener("click", () => {
+            clearInterval(melodyTimer);
+            let step = 0;
+            melodyTimer = setInterval(() => {
+              if (step >= jingleMelody.length) {
+                clearInterval(melodyTimer);
+                return;
+              }
+              triggerNote(jingleMelody[step]);
+              step++;
+            }, 240);
+          });
+
+          activeGiftCleanup = () => clearInterval(melodyTimer);
+          break;
+        }
+
+        case 10: {
+          renderRedeemableCoupon(container, {
+            id: "day10_movie",
+            day: 10,
+            tag: "Vale VIP • Control Total",
+            title: "Elegir la Película o Serie sin Discusión",
+            subtitle: "Tú decides qué vemos hoy, amorcito, con abrazos incluidos.",
+            btnText: "Reclamar Control VIP 🎬"
+          });
+          break;
+        }
+
+        case 11: {
+          const phrases = [
+            "Eres mi regalo favorito de esta y todas las Navidades. 💚",
+            "Contigo cualquier día frío se vuelve cálido y lleno de amor. ❄️",
+            "Mi lugar favorito en el mundo siempre va a ser a tu lado. ✨",
+            "Gracias por iluminar mi vida con tu sonrisa tan dulce. 🎄",
+            "Eres la chispa que hace que todo valga la pena, mi amor. ⚡"
+          ];
+          let idx = giftsState.day11_idx || 0;
+
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">🔮 Bola de Nieve Neón</div>
+              <button type="button" data-globe-btn style="position:relative;width:108px;height:108px;margin:0 auto 8px;border-radius:9999px;background:linear-gradient(180deg,#16241b,#080c09);border:2px solid rgba(149,214,0,0.75);box-shadow:0 0 24px rgba(149,214,0,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 0.15s ease;">
+                <span style="font-size:36px;">🎄</span>
+                <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#39ff14;pointer-events:none;">❄️ ✦ ❄️</span>
+              </button>
+              <p data-globe-phrase style="margin:0;font-size:12px;font-weight:600;color:#ffffff;line-height:1.45;min-height:34px;">
+                "${phrases[idx]}"
+              </p>
+              <div style="font-size:10px;color:#94a3b8;margin-top:4px;">Toca la esfera para agitar la nieve ✨</div>
+            </div>
+          `;
+
+          const globeBtn = container.querySelector("[data-globe-btn]");
+          const phraseEl = container.querySelector("[data-globe-phrase]");
+          globeBtn.addEventListener("click", () => {
+            idx = (idx + 1) % phrases.length;
+            giftsState.day11_idx = idx;
+            saveGiftsState();
+            phraseEl.textContent = `"${phrases[idx]}"`;
+            playCanOpenChime();
+            const r = globeBtn.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 24);
+          });
+          break;
+        }
+
+        case 12: {
+          renderRedeemableCoupon(container, {
+            id: "day12_date",
+            day: 12,
+            gold: true,
+            tag: "Ticket Dorado • Mitad de Adviento",
+            title: "Vale por una Cita Sorpresa",
+            subtitle: "Yo preparo todo con mucho amor para consentirte, mi vida.",
+            btnText: "Activar Cita Sorpresa 🌟"
+          });
+          break;
+        }
+
+        case 13: {
+          const icons = ["🥤", "🎄", "⚡", "❄️"];
+          const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+          let flipped = [];
+          const matched = new Set();
+          let lockBoard = false;
+          let flipTimeout = null;
+
+          container.innerHTML = `
+            <div class="gift-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;">🃏 Memoria Monster (4 Parejas)</span>
+                <span data-mem-status style="font-size:10px;font-weight:700;color:#cbd5e1;">0 / 4</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;">
+                ${deck.map((_, i) => `
+                  <button type="button" data-card-idx="${i}" style="aspect-ratio:1/1;border-radius:12px;background:#162019;border:1px solid rgba(149,214,0,0.45);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#95d600;cursor:pointer;transition:transform 0.12s ease;">
+                    ?
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+
+          const statusEl = container.querySelector("[data-mem-status]");
+          const cardBtns = container.querySelectorAll("[data-card-idx]");
+
+          cardBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.dataset.cardIdx);
+              if (lockBoard || flipped.includes(i) || matched.has(i)) return;
+
+              btn.textContent = deck[i];
+              btn.style.background = "rgba(149,214,0,0.22)";
+              btn.style.borderColor = "#95d600";
+              flipped.push(i);
+              playTone(520, 0.1, "triangle", 0.06);
+
+              if (flipped.length === 2) {
+                lockBoard = true;
+                const [a, b] = flipped;
+                if (deck[a] === deck[b]) {
+                  matched.add(a);
+                  matched.add(b);
+                  flipped = [];
+                  lockBoard = false;
+                  statusEl.textContent = `${matched.size / 2} / 4`;
+                  playCanOpenChime();
+
+                  if (matched.size === deck.length) {
+                    statusEl.innerHTML = `<span style="color:#95d600;">¡Completado! 🎉</span>`;
+                    const r = container.getBoundingClientRect();
+                    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 40);
+                  }
+                } else {
+                  flipTimeout = setTimeout(() => {
+                    [a, b].forEach((idx) => {
+                      cardBtns[idx].textContent = "?";
+                      cardBtns[idx].style.background = "#162019";
+                      cardBtns[idx].style.borderColor = "rgba(149,214,0,0.45)";
+                    });
+                    flipped = [];
+                    lockBoard = false;
+                  }, 650);
+                }
+              }
+            });
+          });
+
+          activeGiftCleanup = () => clearTimeout(flipTimeout);
+          break;
+        }
+
+        case 14: {
+          let charge = giftsState.day14_full ? 100 : 15;
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;">⚡ Medidor Amor & Energía</span>
+                <span data-charge-pct style="font-size:12px;font-weight:800;color:#ffffff;">${charge}%</span>
+              </div>
+              <div style="width:100%;height:20px;border-radius:9999px;background:#060807;border:1px solid rgba(255,255,255,0.16);padding:2px;overflow:hidden;margin-bottom:10px;">
+                <div data-charge-bar style="height:100%;width:${charge}%;border-radius:9999px;background:linear-gradient(90deg,#e6192e,#95d600,#39ff14);transition:width 0.15s ease;"></div>
+              </div>
+              <div data-charge-msg style="font-size:12px;color:#e2e8f0;margin-bottom:10px;min-height:18px;">
+                ${charge >= 100 ? "💚 ¡100% CARGADO! Nuestro amor y energía son imparables." : "Toca el botón para cargar la lata al 100%"}
+              </div>
+              <button type="button" data-charge-btn class="btn-green" style="width:100%;">⚡ Cargar Energía</button>
+            </div>
+          `;
+
+          const pctEl = container.querySelector("[data-charge-pct]");
+          const barEl = container.querySelector("[data-charge-bar]");
+          const msgEl = container.querySelector("[data-charge-msg]");
+          const btn = container.querySelector("[data-charge-btn]");
+
+          btn.addEventListener("click", () => {
+            if (charge >= 100) {
+              const r = btn.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top, "hearts", 20);
+              return;
+            }
+            charge = Math.min(100, charge + 15);
+            pctEl.textContent = `${charge}%`;
+            barEl.style.width = `${charge}%`;
+            playTone(350 + charge * 4, 0.12, "triangle", 0.08);
+
+            if (charge >= 100) {
+              giftsState.day14_full = true;
+              saveGiftsState();
+              msgEl.innerHTML = '💚 <strong style="color:#95d600;">¡100% CARGADO!</strong> Nuestro amor y energía son imparables.';
+              playCanOpenChime();
+              const r = barEl.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top, "hearts", 35);
+            }
+          });
+          break;
+        }
+
+        case 15: {
+          renderRedeemableCoupon(container, {
+            id: "day15_breakfast",
+            day: 15,
+            tag: "Vale Delicioso • Delivery VIP",
+            title: "Desayuno o Merienda Especial a Domicilio",
+            subtitle: "Con tus cosas favoritas para mimarte como te mereces, amorcito.",
+            btnText: "Canjear Desayuno / Merienda 🥐"
+          });
+          break;
+        }
+
+        case 16: {
+          let taps = giftsState.day16_cracked ? 3 : 0;
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">🥠 Galleta de la Fortuna Monster</div>
+              <button type="button" data-cookie-btn style="display:${taps >= 3 ? "none" : "inline-block"};padding:10px 18px;border-radius:16px;background:#18211b;border:1px solid rgba(250,204,21,0.5);font-size:30px;cursor:pointer;margin-bottom:6px;">
+                🥠
+              </button>
+              <div data-cookie-hint style="display:${taps >= 3 ? "none" : "block"};font-size:11px;color:#cbd5e1;">
+                Toca la galleta para romperla (<strong data-cookie-taps>${taps}</strong>/3)
+              </div>
+              <div data-cookie-msg style="display:${taps >= 3 ? "block" : "none"};border-radius:12px;background:#152019;border:1px solid rgba(149,214,0,0.6);padding:12px;font-size:12px;color:#ffffff;line-height:1.5;">
+                ✨ <strong style="color:#95d600;">Tu Fortuna:</strong> "Grandes aventuras, abrazos infinitos y momentos inolvidables te esperan junto a quien te ama con locura."
+              </div>
+            </div>
+          `;
+
+          if (taps >= 3) break;
+
+          const btn = container.querySelector("[data-cookie-btn]");
+          const tapsEl = container.querySelector("[data-cookie-taps]");
+          const hintEl = container.querySelector("[data-cookie-hint]");
+          const msgEl = container.querySelector("[data-cookie-msg]");
+
+          btn.addEventListener("click", () => {
+            taps++;
+            tapsEl.textContent = taps;
+            playTone(300 + taps * 120, 0.14, "square", 0.06);
+            if (taps >= 3) {
+              giftsState.day16_cracked = true;
+              saveGiftsState();
+              btn.style.display = "none";
+              hintEl.style.display = "none";
+              msgEl.style.display = "block";
+              playCanOpenChime();
+              const r = msgEl.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 32);
+            }
+          });
+          break;
+        }
+
+        case 17: {
+          const answers = [
+            "¡Definitivamente sí, con una Monster helada y un beso! ⚡💚",
+            "Las estrellas navideñas dicen que SÍ, amorcito. 🎄",
+            "100% seguro, ¡hazlo sin dudar, mi vida! 💚",
+            "Hoy todo juega a tu favor, mi cielo. ✨",
+            "¡Por supuesto! Y merece celebración juntos. 🥂",
+            "Pregunta otra vez después de un abrazo bien fuerte. 🤗"
+          ];
+          let oracleTimer = null;
+
+          container.innerHTML = `
+            <div class="gift-card" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">🎱 Oráculo Monster Navideño</div>
+              <div style="width:96px;height:96px;margin:0 auto 10px;border-radius:9999px;background:linear-gradient(135deg,#1e293b,#060807);border:2px solid rgba(149,214,0,0.7);display:flex;align-items:center;justify-content:center;padding:8px;">
+                <span data-8ball-ans style="font-size:10px;font-weight:700;color:#39ff14;line-height:1.25;">Piensa tu pregunta...</span>
+              </div>
+              <button type="button" data-8ball-btn class="btn-green" style="width:100%;">Consultar Oráculo 🎱</button>
+            </div>
+          `;
+
+          const ansEl = container.querySelector("[data-8ball-ans]");
+          const btn = container.querySelector("[data-8ball-btn]");
+          btn.addEventListener("click", () => {
+            ansEl.textContent = "...";
+            playTone(420, 0.15, "sine", 0.08);
+            clearTimeout(oracleTimer);
+            oracleTimer = setTimeout(() => {
+              ansEl.textContent = answers[Math.floor(Math.random() * answers.length)];
+              playCanOpenChime();
+            }, 320);
+          });
+
+          activeGiftCleanup = () => clearTimeout(oracleTimer);
+          break;
+        }
+
+        case 18: {
+          let claimed = giftsState.day18_kisses || 0;
+          container.innerHTML = `
+            <div class="coupon-box" style="text-align:center;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:4px;">💋 Vale Inagotable</div>
+              <div class="font-monster" style="font-size:14px;font-weight:800;color:#ffffff;text-transform:uppercase;margin-bottom:4px;">100 Besos y Abrazos Ilimitados</div>
+              <div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">Reclamados hasta ahora: <strong data-kiss-count style="color:#95d600;font-size:14px;">${claimed}</strong> / 100+</div>
+              <button type="button" data-kiss-btn class="btn-red" style="width:100%;">😘 Reclamar Beso y Abrazo</button>
+            </div>
+          `;
+
+          const countEl = container.querySelector("[data-kiss-count]");
+          const btn = container.querySelector("[data-kiss-btn]");
+          btn.addEventListener("click", () => {
+            claimed++;
+            giftsState.day18_kisses = claimed;
+            saveGiftsState();
+            countEl.textContent = claimed;
+            playTone(698.46, 0.18, "triangle", 0.09);
+            const r = btn.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top, "hearts", 16);
+          });
+          break;
+        }
+
+        case 19: {
+          const best19 = giftsState.day19_best || 0;
+          container.innerHTML = `
+            <div class="gift-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:8px;">
+                <span style="color:#95d600;">⚡ Esquiva Bastones</span>
+                <span style="color:#cbd5e1;">Puntos: <strong data-g19-score style="color:#ffffff;">0</strong> • Récord: <strong data-g19-best style="color:#95d600;">${best19}</strong></span>
+              </div>
+              <div style="position:relative;width:100%;height:156px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.16);background:#060807;">
+                <canvas data-g19-canvas style="width:100%;height:100%;display:block;touch-action:none;"></canvas>
+                <div data-g19-overlay style="position:absolute;inset:0;background:rgba(0,0,0,0.78);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;">
+                  <p style="margin:0 0 8px;font-size:12px;color:#e2e8f0;">Desliza tu chispa verde neón y esquiva los bastones rojos.</p>
+                  <button type="button" data-g19-start class="btn-green">Iniciar Carrera ⚡</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const canvas = container.querySelector("[data-g19-canvas]");
+          const overlay = container.querySelector("[data-g19-overlay]");
+          const startBtn = container.querySelector("[data-g19-start]");
+          const scoreEl = container.querySelector("[data-g19-score]");
+          const bestEl = container.querySelector("[data-g19-best]");
+          const ctx = canvas.getContext("2d");
+          let animId = null;
+
+          function startGame19() {
+            cancelAnimationFrame(animId);
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = Math.max(250, Math.floor(rect.width || 280));
+            canvas.height = Math.max(150, Math.floor(rect.height || 156));
+            overlay.style.display = "none";
+
+            let playerX = canvas.width / 2;
+            const playerY = canvas.height - 22;
+            let frames = 0;
+            let alive = true;
+            const obstacles = [];
+
+            const onMove = (e) => {
+              const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+              const r = canvas.getBoundingClientRect();
+              playerX = Math.max(14, Math.min(canvas.width - 14, ((cx - r.left) / r.width) * canvas.width));
+            };
+            canvas.addEventListener("pointermove", onMove);
+            canvas.addEventListener("touchmove", onMove, { passive: true });
+
+            function finish19(score) {
+              alive = false;
+              cancelAnimationFrame(animId);
+              canvas.removeEventListener("pointermove", onMove);
+              canvas.removeEventListener("touchmove", onMove);
+              playTone(170, 0.2, "sawtooth", 0.08);
+              if (score > (giftsState.day19_best || 0)) {
+                giftsState.day19_best = score;
+                saveGiftsState();
+                bestEl.textContent = score;
+              }
+              overlay.style.display = "flex";
+              overlay.innerHTML = `
+                <div class="font-monster" style="font-size:15px;font-weight:800;color:#ff4d5e;margin-bottom:4px;">¡Choque! ${score} pts</div>
+                <p style="margin:0 0 8px;font-size:11px;color:#cbd5e1;">Récord: ${giftsState.day19_best || score} pts</p>
+                <button type="button" data-g19-retry class="btn-green">Reintentar ↻</button>
+              `;
+              overlay.querySelector("[data-g19-retry]").addEventListener("click", startGame19);
+            }
+
+            function loop19() {
+              if (!alive) return;
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              frames++;
+              const score = Math.floor(frames / 10);
+              scoreEl.textContent = score;
+
+              if (frames % 22 === 0) {
+                obstacles.push({
+                  x: 16 + Math.random() * (canvas.width - 32),
+                  y: -16,
+                  vy: 2.6 + Math.min(3.5, frames * 0.002),
+                  w: 26,
+                  h: 10
+                });
+              }
+
+              ctx.fillStyle = "#39ff14";
+              ctx.beginPath();
+              ctx.arc(playerX, playerY, 9, 0, Math.PI * 2);
+              ctx.fill();
+
+              for (let i = obstacles.length - 1; i >= 0; i--) {
+                const ob = obstacles[i];
+                ob.y += ob.vy;
+
+                ctx.fillStyle = "#e6192e";
+                ctx.fillRect(ob.x - ob.w / 2, ob.y - ob.h / 2, ob.w, ob.h);
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(ob.x - 4, ob.y - ob.h / 2, 8, ob.h);
+
+                if (Math.abs(ob.x - playerX) < (ob.w / 2 + 7) && Math.abs(ob.y - playerY) < (ob.h / 2 + 7)) {
+                  finish19(score);
+                  return;
+                }
+                if (ob.y > canvas.height + 20) obstacles.splice(i, 1);
+              }
+
+              animId = requestAnimationFrame(loop19);
+            }
+
+            activeGiftCleanup = () => {
+              alive = false;
+              cancelAnimationFrame(animId);
+              canvas.removeEventListener("pointermove", onMove);
+              canvas.removeEventListener("touchmove", onMove);
+            };
+            loop19();
+          }
+
+          startBtn.addEventListener("click", startGame19);
+          break;
+        }
+
+        case 20: {
+          const savedWish = giftsState.day20_wish || "";
+          container.innerHTML = `
+            <div class="gift-card">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:6px;">🌠 Cápsula de Deseos</div>
+              <textarea data-wish-input rows="2" placeholder="Escribe aquí tu deseo especial para el próximo año..." style="width:100%;border-radius:12px;background:#060807;border:1px solid rgba(255,255,255,0.16);padding:8px 10px;font-size:12px;color:#ffffff;resize:none;margin-bottom:8px;">${savedWish}</textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span data-wish-status style="font-size:10px;color:#94a3b8;">${savedWish ? "✔ Deseo guardado en la cápsula" : "Se guardará en tu calendario"}</span>
+                <button type="button" data-wish-save class="btn-green" style="padding:8px 12px;">Guardar ✨</button>
+              </div>
+            </div>
+          `;
+
+          const input = container.querySelector("[data-wish-input]");
+          const status = container.querySelector("[data-wish-status]");
+          const saveBtn = container.querySelector("[data-wish-save]");
+          saveBtn.addEventListener("click", () => {
+            giftsState.day20_wish = input.value.trim();
+            saveGiftsState();
+            status.innerHTML = '<span style="color:#95d600;font-weight:700;">✔ ¡Deseo sellado con éxito!</span>';
+            playCanOpenChime();
+            const r = saveBtn.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top, "confetti", 26);
+          });
+          break;
+        }
+
+        case 21: {
+          renderScratchCard(container, {
+            id: "day21_photo_remake",
+            header: "Raspadita Fotográfica • Día 21",
+            prizeTag: "📸 ¡Recuerdo Desbloqueado!",
+            prizeText: "Vale por una Foto Juntos Recreando Nuestro Momento Favorito",
+            prizeSub: "Con mucho amor y una sonrisa inolvidable"
+          });
+          break;
+        }
+
+        case 22: {
+          let audioCtx = null;
+          let windNode = null;
+          let synthOsc = null;
+          let bellTimer = null;
+          const activeChannels = { bells: false, wind: false, synth: false };
+
+          function ensureAudio() {
+            if (!audioCtx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new Ctx();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+          }
+
+          function stopAllAmbient() {
+            clearInterval(bellTimer);
+            bellTimer = null;
+            if (windNode) { try { windNode.stop(); } catch (e) {} windNode = null; }
+            if (synthOsc) { try { synthOsc.stop(); } catch (e) {} synthOsc = null; }
+            if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+          }
+
+          container.innerHTML = `
+            <div class="gift-card">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#95d600;margin-bottom:8px;">🎧 Mezclador Navideño Relajante</div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                <button type="button" data-snd="bells" style="padding:10px 6px;border-radius:12px;background:#161f19;border:1px solid rgba(255,255,255,0.16);color:#e2e8f0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+                  <span style="font-size:16px;">🔔</span>
+                  <span>Campanitas</span>
+                </button>
+                <button type="button" data-snd="wind" style="padding:10px 6px;border-radius:12px;background:#161f19;border:1px solid rgba(255,255,255,0.16);color:#e2e8f0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+                  <span style="font-size:16px;">❄️</span>
+                  <span>Brisa Polar</span>
+                </button>
+                <button type="button" data-snd="synth" style="padding:10px 6px;border-radius:12px;background:#161f19;border:1px solid rgba(255,255,255,0.16);color:#e2e8f0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+                  <span style="font-size:16px;">🎹</span>
+                  <span>Synth Suave</span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          container.querySelectorAll("[data-snd]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const type = btn.dataset.snd;
+              activeChannels[type] = !activeChannels[type];
+              const isOn = activeChannels[type];
+              btn.style.background = isOn ? "rgba(149,214,0,0.2)" : "#161f19";
+              btn.style.borderColor = isOn ? "#95d600" : "rgba(255,255,255,0.16)";
+              btn.style.color = isOn ? "#95d600" : "#e2e8f0";
+
+              ensureAudio();
+
+              if (type === "bells") {
+                if (isOn) {
+                  const chimeNotes = [1046.5, 1318.5, 1567.98, 2093.0];
+                  bellTimer = setInterval(() => {
+                    if (!audioCtx) return;
+                    const freq = chimeNotes[Math.floor(Math.random() * chimeNotes.length)];
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.95);
+                  }, 950);
+                } else {
+                  clearInterval(bellTimer);
+                }
+              } else if (type === "wind") {
+                if (isOn) {
+                  const bufferSize = audioCtx.sampleRate * 2;
+                  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                  const data = buffer.getChannelData(0);
+                  for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+                  windNode = audioCtx.createBufferSource();
+                  windNode.buffer = buffer;
+                  windNode.loop = true;
+
+                  const filter = audioCtx.createBiquadFilter();
+                  filter.type = "lowpass";
+                  filter.frequency.value = 380;
+
+                  const windGain = audioCtx.createGain();
+                  windGain.gain.value = 0.045;
+
+                  windNode.connect(filter);
+                  filter.connect(windGain);
+                  windGain.connect(audioCtx.destination);
+                  windNode.start();
+                } else if (windNode) {
+                  try { windNode.stop(); } catch (e) {}
+                  windNode = null;
+                }
+              } else if (type === "synth") {
+                if (isOn) {
+                  synthOsc = audioCtx.createOscillator();
+                  synthOsc.type = "triangle";
+                  synthOsc.frequency.value = 220;
+                  const synthGain = audioCtx.createGain();
+                  synthGain.gain.value = 0.035;
+                  synthOsc.connect(synthGain);
+                  synthGain.connect(audioCtx.destination);
+                  synthOsc.start();
+                } else if (synthOsc) {
+                  try { synthOsc.stop(); } catch (e) {}
+                  synthOsc = null;
+                }
+              }
+            });
+          });
+
+          activeGiftCleanup = stopAllAmbient;
+          break;
+        }
+
+        case 23: {
+          renderRedeemableCoupon(container, {
+            id: "day23_vip_night",
+            day: 23,
+            gold: true,
+            tag: "Pase Dorado • Víspera VIP",
+            title: "Noche de Juegos o Salida Nocturna VIP con Monster Helada",
+            subtitle: "Tú eliges el plan nocturno para disfrutar juntos, amorcito.",
+            btnText: "Activar Noche VIP 🔥"
+          });
+          break;
+        }
+
+        case 24: {
+          const fwTimers = [];
+          container.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="special-box" style="margin-bottom:0;">
+                <div class="special-box-header">
+                  <span style="color:#95d600;">🎄 Carta Final de Nochebuena</span>
+                  <button type="button" data-firework-btn class="btn-red" style="padding:4px 10px;font-size:10px;">🎆 Fuegos Artificiales</button>
+                </div>
+                <p style="margin:0;font-size:12px;color:#ffffff;line-height:1.5;">
+                  "Llegamos al día 24 y mi mayor regalo de Navidad ya eres tú. Gracias por cada abrazo, cada risa y por hacerme sentir tan amado. ¡Feliz Navidad, mi amor!" 💚❤️
+                </p>
+              </div>
+              <div data-super-pass></div>
+            </div>
+          `;
+
+          renderRedeemableCoupon(container.querySelector("[data-super-pass]"), {
+            id: "day24_super_pass",
+            day: 24,
+            gold: true,
+            tag: "SUPER PASE DORADO • NOCHEBUENA",
+            title: "Todo lo que Quieras Hoy",
+            subtitle: "Comodín supremo de Navidad: comida, plan, peli, mimos o salida a tu elección.",
+            btnText: "Activar Super Pase Dorado 👑"
+          });
+
+          const fwBtn = container.querySelector("[data-firework-btn]");
+          function launchFestiveFireworks(cx, cy) {
+            playCanOpenChime();
+            spawnBurst(cx, cy, "firework", 50);
+            fwTimers.push(setTimeout(() => spawnBurst(cx - 65, cy - 40, "firework", 36), 160));
+            fwTimers.push(setTimeout(() => spawnBurst(cx + 65, cy - 35, "firework", 36), 300));
+          }
+
+          fwBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const r = fwBtn.getBoundingClientRect();
+            launchFestiveFireworks(r.left + r.width / 2, r.top);
+          });
+
+          const modalCard = document.getElementById("modalCard");
+          const onModalTap = (e) => {
+            if (e.target.closest("button, a, textarea")) return;
+            launchFestiveFireworks(e.clientX, e.clientY);
+          };
+          modalCard.addEventListener("click", onModalTap);
+
+          activeGiftCleanup = () => {
+            fwTimers.forEach((id) => clearTimeout(id));
+            modalCard.removeEventListener("click", onModalTap);
+          };
+          break;
+        }
+      }
+    }
+
+    function showModal(dayNum) {
+      if (!isDayUnlocked(dayNum, new Date())) {
+        showLockToast(dayNum);
+        return;
+      }
+
+      const data = ADVENT_DAYS.find((d) => d.day === dayNum);
+      if (!data) return;
+
+      cleanupActiveGift();
+
+      modalDayBadge.textContent = data.day;
+      modalIllustration.innerHTML = UNIQUE_DAY_SVGS[data.day];
+      modalCategory.textContent = data.category;
+      modalTitle.textContent = data.title;
+      modalMessage.textContent = data.message;
+      modalChallenge.textContent = data.challenge;
+
+      if (data.day === 1) {
+        dayOneDedicationText.textContent = DAY_ONE_SONG_TEXT;
+        dayOneYoutubeLink.href = DAY_ONE_SONG_URL;
+        const iframe = document.createElement("iframe");
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.border = "0";
+        iframe.src = DAY_ONE_SONG_EMBED;
+        iframe.title = "Canción para empezar el mes";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        dayOneYoutubeContainer.appendChild(iframe);
+        dayOneSongBox.style.display = "block";
+      } else {
+        dayOneSongBox.style.display = "none";
+      }
+
+      if (data.day === 2) {
+        setupDayTwoPhoto();
+        dayTwoPhotoBox.style.display = "block";
+      } else {
+        dayTwoPhotoBox.style.display = "none";
+      }
+
+      if (data.day === 24) {
+        tenThingsList.innerHTML = TEN_THINGS_I_LOVE_ABOUT_HER
+          .map((reason) => `<li>${reason}</li>`)
+          .join("");
+        dayTwentyFourLoveBox.style.display = "block";
+      } else {
+        dayTwentyFourLoveBox.style.display = "none";
+      }
+
+      renderInteractiveGift(data.day, giftInteractiveContainer);
+
+      surpriseModal.classList.add("is-open");
+      document.getElementById("modalCard").scrollTop = 0;
+    }
+
+    function hideModal() {
+      cleanupActiveGift();
+      surpriseModal.classList.remove("is-open");
+    }
+
+    let openDelayTimeout = null;
+
+    calendarGrid.addEventListener("click", (e) => {
+      const leaf = e.target.closest("[data-door-leaf]");
+      if (leaf) {
+        const dayNum = Number(leaf.getAttribute("data-door-leaf"));
+        if (!isDayUnlocked(dayNum, new Date())) {
+          playTone(210, 0.16, "sine", 0.06);
+          showLockToast(dayNum);
+          return;
+        }
+
+        leaf.classList.add("is-open");
+        playCanOpenChime();
+
+        if (!openedDays.has(dayNum)) {
+          openedDays.add(dayNum);
+          saveOpenedDays();
+        }
+
+        clearTimeout(openDelayTimeout);
+        openDelayTimeout = setTimeout(() => {
+          showModal(dayNum);
+        }, 340);
+        return;
+      }
+
+      const openBtn = e.target.closest("[data-open-day]");
+      if (openBtn) {
+        const dayNum = Number(openBtn.getAttribute("data-open-day"));
+        showModal(dayNum);
+      }
+    });
+
+    calendarGrid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const leaf = e.target.closest("[data-door-leaf]");
+        if (leaf) {
+          e.preventDefault();
+          leaf.click();
+        }
+      }
+    });
+
+    document.getElementById("closeModalX").addEventListener("click", hideModal);
+    document.getElementById("closeModalBtn").addEventListener("click", hideModal);
+
+    surpriseModal.addEventListener("click", (e) => {
+      if (e.target === surpriseModal) hideModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hideModal();
+    });
+
+    // =========================================================================
+    // 8. FONDO AMBIENTAL A 60FPS + SINCRONIZACIÓN DE FECHA
+    // =========================================================================
+    function initAmbientCanvas() {
+      const canvas = document.getElementById("ambientCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const count = Math.min(52, Math.max(24, Math.floor(w / 22)));
+      const particles = Array.from({ length: count }, () => {
+        const r = Math.random();
+        let type = "snow";
+        if (r > 0.72) type = "neon";
+        else if (r > 0.58) type = "red";
+
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: type === "snow" ? 1.5 + Math.random() * 2.5 : 1.8 + Math.random() * 2.6,
+          vy: type === "neon" ? -(0.35 + Math.random() * 0.65) : (0.4 + Math.random() * 0.85),
+          vx: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          type,
+          alpha: 0.25 + Math.random() * 0.5
+        };
+      });
+
+      function loop(t) {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(t * 0.001 + p.phase) * 0.25;
+
+          if (p.y > h + 12) {
+            p.y = -12;
+            p.x = Math.random() * w;
+          } else if (p.y < -12) {
+            p.y = h + 12;
+            p.x = Math.random() * w;
+          }
+
+          if (p.x > w + 12) p.x = -12;
+          if (p.x < -12) p.x = w + 12;
+
+          ctx.save();
+          if (p.type === "snow") {
+            ctx.fillStyle = `rgba(248, 250, 252, ${p.alpha})`;
+          } else if (p.type === "neon") {
+            ctx.fillStyle = `rgba(149, 214, 0, ${p.alpha * (0.6 + 0.4 * Math.sin(t * 0.003 + p.phase))})`;
+            ctx.shadowColor = "#39ff14";
+            ctx.shadowBlur = 8;
+          } else {
+            ctx.fillStyle = `rgba(230, 25, 46, ${p.alpha * 0.85})`;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    let lastObservedUnlockLimit = null;
+    function syncDateLockState() {
+      const currentLimit = getMaxUnlockedDay(new Date());
+      if (currentLimit !== lastObservedUnlockLimit) {
+        lastObservedUnlockLimit = currentLimit;
+        renderGrid();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedState();
+      lastObservedUnlockLimit = getMaxUnlockedDay(new Date());
+      renderGrid();
+      initAmbientCanvas();
+
+      setInterval(syncDateLockState, 30000);
+      window.addEventListener("focus", syncDateLockState);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncDateLockState();
+      });
+    });
+  </script>
+</body>
+</html>
